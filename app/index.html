@@ -50,10 +50,10 @@ button.line{padding-right:16px}button.line:active{background:var(--cell)}button.
 .week{padding:8px 8px 12px;margin-top:12px}.week .row{gap:0;margin-bottom:4px}.week .row>.grow{display:flex;align-items:center;gap:6px;background:none;padding:0 8px}
 .week .row>.grow svg{width:18px;height:18px;color:var(--dim);transition:transform .15s}[aria-expanded=true] svg{transform:rotate(180deg)}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}.cal>span{color:var(--dim);font-size:13px;padding-bottom:2px}
-.day{background:none;padding:3px 0;min-height:52px;border-radius:14px;display:grid;justify-items:center;gap:3px;align-content:start}
+.day{background:none;padding:3px 0;min-height:56px;border-radius:14px;display:grid;justify-items:center;gap:7px;align-content:start}
 .day b{position:relative;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:600;background:radial-gradient(circle,var(--panel) 15.5px,#0000 16px),conic-gradient(var(--go) calc(var(--p)*1%),var(--cell) 0)}
 .day.full b{background:var(--go);color:var(--on)}.day[aria-pressed=true] b{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--ink)}
-.day i{width:5px;height:5px;border-radius:50%}.day.sport i{background:var(--sport)}
+.day>span{display:flex;gap:4px;height:5px}.day i{width:5px;height:5px;border-radius:50%;background:var(--hue)}
 /* Umschalter und Routinen */
 .seg{display:flex;background:var(--panel);border-radius:14px;padding:3px}.seg button{flex:1;background:none;color:var(--dim);min-height:44px;padding:4px 10px;border-radius:11px}.seg button[aria-pressed=true]{background:var(--cell);color:var(--ink)}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:3px 16px}.chips button{flex:none;background:var(--panel);color:var(--dim);border-radius:24px}.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
@@ -243,9 +243,9 @@ function calendar() {
   const cells = WDAY.map(w => el('span', {}, w));
   for (let k = (first + 3) % 7; k > 0; k--) cells.push(el('span'));
   for (let d = first; d < first + length; d++) {
-    const x = dayOf(d), sport = x.marks >> 12 & 1, full = counts(x);
-    cells.push(el('button', { id: 'day-' + d, class: 'day' + (full ? ' full' : '') + (sport ? ' sport' : ''), disabled: d > today || d < oldest, 'aria-pressed': d === S.day,
-      'aria-label': dmy(d, true) + (full ? ', zählt' : '') + (sport ? ', Sport' : ''), style: `--p:${20 * daily(x)}`, onclick: () => { S.day = S.view = d; draw(); } }, el('b', {}, new Date(d * DAY).getUTCDate()), el('i')));
+    const x = dayOf(d), weekly = HABITS.filter(h => h.bit && x.marks >> h.bit & 1), full = counts(x);
+    cells.push(el('button', { id: 'day-' + d, class: 'day' + (full ? ' full' : ''), disabled: d > today || d < oldest, 'aria-pressed': d === S.day,
+      'aria-label': dmy(d, true) + (full ? ', zählt' : '') + weekly.map(h => ', ' + h.n).join(''), style: `--p:${20 * daily(x)}`, onclick: () => { S.day = S.view = d; draw(); } }, el('b', {}, new Date(d * DAY).getUTCDate()), el('span', {}, weekly.map(h => el('i', { style: '--hue:' + h.hue })))));
   }
   return el('div', { class: 'group week' }, el('div', { class: 'row' },
     el('button', { id: 'month', class: 'grow', 'aria-expanded': S.month, 'aria-label': S.month ? 'Nur die Woche zeigen' : 'Ganzen Monat zeigen', onclick: () => { S.month = !S.month; draw(); } }, `${MONTHS[m]} ${y}`, icon('down')),
