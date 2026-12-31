@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Habit-Tracker</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0b14">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{color-scheme:dark;--bg:#0b0b14;--panel:#171824;--cell:#282a3b;--line:#25263a;--ink:#fff;--dim:#a3a5bd;--go:#2fd0a5;--on:#04251c;--sport:#ff5a4f;--bad:#ff8a80}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html:has(dialog[open]){overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif;overflow-x:clip}
+main{max-width:560px;margin:0 auto;padding:20px 16px 120px}
+h1{font-size:32px;line-height:1.1;margin:0;letter-spacing:-.02em}
+h2{font-size:15px;font-weight:600;color:var(--dim);margin:28px 16px 8px}
+p{margin:4px 0;color:var(--dim)}
+button,input,select{font:inherit;color:inherit;border:0;border-radius:14px;background:var(--cell);min-height:48px;padding:10px 16px}
+button{cursor:pointer;font-weight:600}button:disabled{opacity:.3;cursor:default}
+input,select{width:100%}input::placeholder{color:var(--dim)}
+select{appearance:none;padding-right:40px;text-overflow:ellipsis;background:var(--cell) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23a3a5bd' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center}
+:focus-visible{outline:2px solid var(--go);outline-offset:2px}
+svg.i{width:24px;height:24px;flex:none;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.num{font-variant-numeric:tabular-nums}.bad{color:var(--bad)}.dim{color:var(--dim)}
+.go{background:var(--go);color:var(--on)}.wide{width:100%}.quiet{background:none}
+.round{flex:none;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;display:grid;place-items:center}
+.row{display:flex;gap:8px;align-items:center}.grow{flex:1}
+/* Gruppen: eine Fläche, Zeilen darin, sonst keine Rahmen */
+.group{background:var(--panel);border-radius:20px;overflow:hidden}
+.line{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:8px 8px 8px 16px;border-radius:0;background:none;text-align:left;font-weight:400}
+.line+.line{border-top:1px solid var(--line)}
+button.line{padding-right:16px}button.line:active{background:var(--cell)}button.line:focus-visible{outline-offset:-3px;border-radius:20px}
+.line .grow{line-height:1.3}.line small{display:block;color:var(--dim);font-size:14px}.line>svg.i{width:20px;height:20px;color:var(--dim)}
+.line.add{color:var(--go);font-weight:600}.line.add>svg.i{color:inherit}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--hue);flex:none}
+.mark{background:var(--cell);color:var(--dim)}.mark svg{width:20px;height:20px;stroke-width:2.6}
+.mark[aria-pressed=true],.mark.on{background:var(--hue);color:#10111a}.mark.no[aria-pressed=true],.mark.no.on{background:#5b5d75;color:var(--ink)}
+.short{width:104px;text-align:right;flex:none}.unit{color:var(--dim);width:36px;flex:none}
+.switch{flex:none;width:56px;min-height:32px;height:32px;border-radius:16px;padding:3px;margin-right:8px}.switch::before{content:"";display:block;width:26px;height:26px;border-radius:50%;background:var(--ink);transition:transform .15s}
+.switch[aria-checked=true]{background:var(--go)}.switch[aria-checked=true]::before{transform:translateX(24px)}
+/* Kopf mit Serie */
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px}
+.streak{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:center;padding:14px 18px}
+.streak>b{font-size:52px;line-height:1;letter-spacing:-.03em;grid-row:span 2}.streak span b{color:var(--ink)}
+.streak span{color:var(--dim);font-size:14px}.bar{height:6px;border-radius:3px;background:var(--cell);overflow:hidden}.bar i{display:block;height:100%;border-radius:3px;background:var(--go)}
+/* Kalender */
+.week{padding:8px 8px 12px;margin-top:12px}.week .row{gap:0;margin-bottom:4px}.week .row>.grow{display:flex;align-items:center;gap:6px;background:none;padding:0 8px}
+.week .row>.grow svg{width:18px;height:18px;color:var(--dim);transition:transform .15s}[aria-expanded=true] svg{transform:rotate(180deg)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}.cal>span{color:var(--dim);font-size:13px;padding-bottom:2px}
+.day{background:none;padding:3px 0;min-height:52px;border-radius:14px;display:grid;justify-items:center;gap:3px;align-content:start}
+.day b{position:relative;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:600;background:radial-gradient(circle,var(--panel) 15.5px,#0000 16px),conic-gradient(var(--go) calc(var(--p)*1%),var(--cell) 0)}
+.day.full b{background:var(--go);color:var(--on)}.day[aria-pressed=true] b{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--ink)}
+.day i{width:5px;height:5px;border-radius:50%}.day.sport i{background:var(--sport)}
+/* Umschalter und Routinen */
+.seg{display:flex;background:var(--panel);border-radius:14px;padding:3px}.seg button{flex:1;background:none;color:var(--dim);min-height:44px;padding:4px 10px;border-radius:11px}.seg button[aria-pressed=true]{background:var(--cell);color:var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:3px 16px}.chips button{flex:none;background:var(--panel);color:var(--dim);border-radius:24px}.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.head{display:flex;align-items:center;justify-content:space-between;margin:20px 0 4px 16px}.head h2{margin:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.head button{flex:none;background:none;color:var(--go);padding:4px 10px;min-height:44px}.head button:last-child{padding-right:16px}
+/* Verlauf */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:16px 16px 4px}.stats div{color:var(--dim);font-size:13px}.stats b{display:block;color:var(--ink);font-size:24px;line-height:1.15;letter-spacing:-.02em}
+.stats small{font-size:14px;font-weight:400;color:var(--dim);letter-spacing:0}
+svg.chart{display:block;margin-bottom:10px;width:100%;height:210px;touch-action:pan-y}svg.chart text{fill:var(--dim);font-size:13px}#tip{margin:8px 16px 0;color:var(--ink);font-size:14px}
+/* Dialog: am Handy ein Blatt von unten */
+dialog{background:var(--panel);color:var(--ink);border:0;border-radius:24px;padding:8px 16px 20px;width:min(440px,100%);max-height:92dvh;overflow:auto}
+dialog::backdrop{background:#000a}dialog header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px}dialog header h2{font-size:21px;font-weight:700;color:var(--ink);margin:0;overflow-wrap:anywhere}
+@media(max-width:600px){dialog{margin:auto 0 0;max-width:none;width:100%;border-radius:24px 24px 0 0}}
+label{display:block;margin:14px 0 6px;color:var(--dim);font-size:14px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.acts{display:flex;flex-direction:column-reverse;gap:8px;margin-top:20px}.acts .bad{background:none}
+.sets{display:grid;grid-template-columns:20px 1fr 1fr;gap:8px;align-items:center}.sets span{font-size:14px;color:var(--dim)}
+/* Leiste unten */
+nav{position:fixed;inset:auto 0 0;background:#11121c;border-top:1px solid var(--line);z-index:2;padding-bottom:env(safe-area-inset-bottom)}
+nav div{display:grid;grid-template-columns:repeat(4,1fr);max-width:560px;margin:0 auto}
+nav button{background:none;border-radius:0;color:var(--dim);min-height:64px;padding:6px 0;font-size:13px;display:grid;justify-items:center;align-content:center;gap:3px}nav button:focus-visible{outline-offset:-4px;border-radius:16px}
+nav button[aria-current]{color:var(--ink)}nav button[aria-current] svg{color:var(--go)}
+#note{position:fixed;left:16px;right:16px;bottom:calc(80px + env(safe-area-inset-bottom));width:fit-content;max-width:min(480px,calc(100vw - 32px));margin:0 auto;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:24px;z-index:3;font-weight:600}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script src="../store.js" data-root="../"></script>
+<main id="app"></main>
+<nav id="nav" hidden aria-label="Bereiche"><div></div></nav>
+<div id="note" role="status" hidden></div>
+<dialog id="dlg"></dialog>
+<script>
+'use strict';
+{
+// ------------------------------------------------------------------------------ Hilfen
+const $ = id => document.getElementById(id), app = $('app'), dlg = $('dlg');
+// Baut Elemente. Text kommt nie als HTML hinein, auch kein Name vom Gerät.
+const el = (tag, props, ...kids) => {
+  const e = tag.startsWith('svg:') ? document.createElementNS('http://www.w3.org/2000/svg', tag.slice(4)) : document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (k === 'aria-pressed' || k === 'aria-checked' || k === 'aria-expanded') { e.setAttribute(k, String(v)); continue; }
+    if (v === undefined || v === false || v === null) continue;
+    if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (k === 'value') e.value = v;
+    else if (k === 'style') e.style.cssText = v;
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  e.append(...kids.flat().filter(k => k !== null && k !== undefined && k !== false));
+  return e;
+};
+const ICON = { days: 'M7 3v3M17 3v3M4 9h16M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2', history: 'M4 19h16M5 14l4-4 4 3 6-7', program: 'M7 7v10M17 7v10M4 9.5v5M20 9.5v5M7 12h10', more: 'M4 8h8M18 8h2M4 16h2M12 16h8M15 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M9 13.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5',
+  yes: 'M5 12.5l4.5 4.5L19 7.5', no: 'M7 7l10 10M17 7L7 17', plus: 'M12 5v14M5 12h14', minus: 'M5 12h14', left: 'M14.5 6l-6 6 6 6', right: 'M9.5 6l6 6-6 6', down: 'M6 9.5l6 6 6-6', up: 'M6 14.5l6-6 6 6' };
+const icon = n => el('svg:svg', { class: 'i', viewBox: '0 0 24 24', 'aria-hidden': 'true' }, el('svg:path', { d: ICON[n] }));
+const DAY = 86400000, MONTHS = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const WLONG = ['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
+const WDAY = ['Mo','Di','Mi','Do','Fr','Sa','So'];
+const ymd = d => new Date(d * DAY).toISOString().slice(0, 10), fromYmd = s => Math.round(Date.parse(s + 'T00:00:00Z') / DAY);
+const dmy = (d, year) => { const t = new Date(d * DAY); return `${WDAY[(d + 3) % 7]} ${t.getUTCDate()}.${t.getUTCMonth() + 1}.` + (year ? t.getUTCFullYear() : ''); };
+const now = () => { const t = new Date(); return COPY ? Date.UTC(t.getFullYear(), t.getMonth(), t.getDate()) / DAY : S.info.today; };
+const when = d => d === now() ? 'Heute' : d === now() - 1 ? 'Gestern' : dmy(d, d < S.info.today - 300);
+const kg = v => String(Math.round(v) / 100);
+let noteTimer;
+const note = text => { $('note').textContent = text; $('note').hidden = false; clearTimeout(noteTimer); noteTimer = setTimeout(() => $('note').hidden = true, 3500); };
+
+// ------------------------------------------------------------------------------ Gerät
+// Die App fürs Handy (app/) ist dieselbe Seite mit einer Kopie der Daten statt dem Gerät: nur zum Anschauen.
+const COPY = window.habitCopy, APP = 'https://crnlone-hub.github.io/habit-passport-app/';
+let copy = null, code = COPY ? '' : location.hash.slice(1);
+try { if (code) sessionStorage.setItem('code', code); else code = sessionStorage.getItem('code') || ''; } catch {}
+if (location.hash) history.replaceState(null, '', location.pathname);
+
+class Refused extends Error {}
+const request = window.habitDevice || (async (path, body) => {
+  let r;
+  try { r = await fetch('/api/' + path, { method: body === undefined ? 'GET' : 'POST', body, headers: { 'X-Code': code } }); }
+  catch { throw new Error('Das Gerät antwortet nicht. Ist die Web-App dort noch offen?'); }
+  return { status: r.status, data: await r.arrayBuffer() };
+});
+const fromCopy = path => {
+  const [name, n] = path.split('?n='), x = copy.parts;
+  return { info: x.info, habits: x.habits, train: x.train, log: (x.log.find(l => l[0] === +n) || [])[1] }[name] || new ArrayBuffer(0);
+};
+const api = async (path, body) => {
+  if (COPY) return fromCopy(path);
+  const r = await request(path, body);
+  if (r.status === 200) return r.data;
+  const text = new TextDecoder().decode(r.data);
+  throw r.status === 403 ? new Refused(text) : new Error(text || 'Das hat nicht geklappt');
+};
+
+const S = { info: null, habits: null, train: null, log: [], raw: {}, tab: 'days', day: 0, view: 0, month: false, sort: '', all: false, curve: 'weight', span: 90, routine: 0 };
+const text8 = b => new TextDecoder().decode(b.subarray(0, b.indexOf(0) < 0 ? b.length : b.indexOf(0)));
+const FREE = 0, STRENGTH = 1, CARDIO = 2, WARMUP = 3, GONE = 255, SEG = 100, SEGS = 100;
+
+// Lage der Bytes: habit_core.h und train.h, abgesichert in web_api.c
+async function loadHabits() {
+  const raw = await api('habits'), v = new DataView(raw), n = v.getUint32(8, true);
+  S.raw.habits = raw;
+  S.habits = { start: v.getInt32(4, true), days: Array.from({ length: n }, (_, i) => ({ marks: v.getUint16(272 + 4 * i, true), weight: v.getUint16(274 + 4 * i, true) })) };
+}
+async function loadTrain() {
+  const raw = await api('train'), v = new DataView(raw), b = new Uint8Array(raw), n = b[8];
+  const secs = (x, rest) => x === 255 ? 0 : x ? Math.min(300, 5 * x + rest) : 60;
+  const m = Array.from({ length: 40 }, (_, i) => {
+    const o = 52 + 48 * i;
+    return { slot: i, name: text8(b.subarray(o, o + 24)), kind: b[o + 24], goal: b[o + 25], sets: b[o + 26], value: v.getUint16(o + 40, true), last: v.getUint16(o + 42, true) };
+  });
+  const r = Array.from({ length: b[1973] }, (_, i) => { const o = 1974 + 45 * i; return { name: text8(b.subarray(o, o + 24)), slots: [...b.subarray(o + 25, o + 25 + b[o + 24])] }; });
+  S.raw.train = raw;
+  S.train = { count: v.getUint32(4, true), order: [...b.subarray(9, 9 + n)], pause: [secs(b[49], b[51] >> 1 & 7), secs(b[50], b[51] >> 4 & 7)], tone: !(b[51] & 1), m, r };
+  if (S.routine >= r.length) S.routine = 0;
+}
+const segRange = count => { const last = count ? Math.floor((count - 1) / SEG) : -1; return [Math.max(0, last - SEGS + 1), last]; };
+async function loadLog(from) {
+  const [first, last] = segRange(S.train.count);
+  S.raw.log = (S.raw.log || []).filter(s => s.n < from);
+  for (let n = Math.max(first, from); n <= last; n++) S.raw.log.push({ n, data: await api('log?n=' + n) });
+  S.log = [];
+  for (const { data } of S.raw.log) {
+    const v = new DataView(data);
+    for (let o = 0; o + 18 <= data.byteLength; o += 18) {
+      if (v.getUint8(o + 2) === GONE) continue;
+      const value = v.getUint16(o + 4, true), sets = v.getUint8(o + 3);
+      S.log.push({ day: v.getUint16(o, true), slot: v.getUint8(o + 2), value, sets,
+        kg: Array.from({ length: sets }, (_, i) => value + 250 * v.getInt8(o + 12 + i)), reps: Array.from({ length: sets }, (_, i) => v.getUint8(o + 6 + i)) });
+    }
+  }
+  S.log.sort((a, b) => a.day - b.day);
+}
+const loadInfo = async () => { S.info = JSON.parse(new TextDecoder().decode(await api('info'))); };
+
+// Änderungen gehen der Reihe nach ans Gerät. Neu gelesen wird erst nach der letzten, damit schnelles Tippen
+// nicht flackert; bis dahin zeigt die Seite schon, was local() eingetragen hat.
+let queue = Promise.resolve(), waiting = 0, message = '';
+const stale = new Set();
+const change = (what, fields, done, local) => {
+  waiting++; stale.add(what);
+  if (local) { local(); refresh(); }
+  return queue = queue.then(async () => {
+    let ok = true;
+    try { await api('change', new URLSearchParams(fields).toString()); } catch (e) { ok = false; fail(e); if (e instanceof Refused) { waiting--; return false; } }
+    if (ok && done) message = done;
+    if (--waiting) return ok;
+    try {
+      if (stale.has('habits') || stale.has('log')) await loadHabits();
+      if (stale.has('train') || stale.has('log')) await loadTrain();
+      if (stale.has('log')) await loadLog(Math.max(0, segRange(S.train.count)[1] - 1));
+      await loadInfo();
+      stale.clear();
+      if (ok && message) note(message);
+      message = '';
+      if (!waiting) refresh();
+    } catch (e) { if (ok) fail(e); }
+    return ok;
+  });
+};
+function fail(e) { if (e instanceof Refused) askCode(true); else note(e.message); }
+
+// ------------------------------------------------------------------------------ Dialoge
+function open(title, body, acts) {
+  dlg.replaceChildren(el('header', {}, el('h2', {}, title), el('button', { type: 'button', class: 'round', 'aria-label': 'Schliessen', onclick: () => dlg.close() }, icon('no'))), ...body, acts.length > 0 && el('div', { class: 'acts' }, acts) || '');
+  if (!dlg.open) dlg.showModal();
+}
+dlg.addEventListener('click', e => { if (e.target === dlg) { const r = dlg.getBoundingClientRect(); if (e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right) dlg.close(); } });
+const sure = (title, text, label, act) => open(title, [el('p', {}, text)], [el('button', { class: 'quiet', onclick: () => dlg.close() }, 'Abbrechen'), el('button', { style: 'background:var(--bad);color:#2b0704', onclick: async () => { dlg.close(); await act(); } }, label)]);
+// Zeile in einer Gruppe: Text, darunter Kleines, rechts was dazugehört
+const line = (title, small, ...end) => el('div', { class: 'line' }, el('span', { class: 'grow' }, title, small && el('small', { class: 'num' }, small)), ...end);
+const tapLine = (title, small, act, end = icon('right')) => el('button', { class: 'line', onclick: act }, el('span', { class: 'grow' }, title, small && el('small', { class: 'num' }, small)), end);
+const addLine = (title, act) => el('button', { class: 'line add', onclick: act }, icon('plus'), title);
+const group = (...kids) => el('div', { class: 'group' }, ...kids);
+const field = (id, label, input) => { input.id = id; return [el('label', { for: id }, label), input]; };
+const options = (list, value) => list.map(([v, t]) => el('option', { value: v, selected: String(v) === String(value) }, t));
+const decimal = s => { const t = String(s).trim().replace(',', '.'); return /^\d+(\.\d+)?$/.test(t) ? parseFloat(t) : NaN; };
+
+// ------------------------------------------------------------------------------ Tage
+const HABITS = [
+  { n: 'Schlaf', hue: '#5b8cff', mark: 0 }, { n: 'Sport', hue: '#ff5a4f', bit: 12, habit: 1 },
+  { n: 'Frühstück', hue: '#ffc533', mark: 1 }, { n: 'Mittagessen', hue: '#ffc533', mark: 2 }, { n: 'Abendessen', hue: '#ffc533', mark: 3 },
+  { n: 'Hydration', hue: '#3cc9f5', mark: 6 }, { n: 'Lesen', hue: '#b684ff', mark: 4 },
+  { n: 'Meditation', hue: '#ff8ad0', bit: 15, habit: 6 }, { n: 'Verzicht', hue: '#2fd0a5', mark: 5 }];
+const dayOf = d => S.habits.days[d - S.habits.start] || { marks: 0, weight: 0 };
+const mark = (d, k) => d.marks >> (k === 6 ? 13 : 2 * k) & 3;
+const meals = d => [1, 2, 3].filter(k => mark(d, k) === 1).length;
+const daily = d => [0, 6, 4, 5].filter(k => mark(d, k) === 1).length + (meals(d) >= 2), counts = d => daily(d) >= 4;
+
+function calendar() {
+  const today = S.info.today, oldest = today - 366, t = new Date(S.view * DAY), y = t.getUTCFullYear(), m = t.getUTCMonth();
+  const first = S.month ? Date.UTC(y, m, 1) / DAY : S.view - (S.view + 3) % 7, length = S.month ? new Date(Date.UTC(y, m + 1, 0)).getUTCDate() : 7;
+  const go = by => { S.view = Math.min(today, Math.max(oldest, by < 0 ? first - 1 : first + length)); draw(); };
+  const cells = WDAY.map(w => el('span', {}, w));
+  for (let k = (first + 3) % 7; k > 0; k--) cells.push(el('span'));
+  for (let d = first; d < first + length; d++) {
+    const x = dayOf(d), sport = x.marks >> 12 & 1, full = counts(x);
+    cells.push(el('button', { id: 'day-' + d, class: 'day' + (full ? ' full' : '') + (sport ? ' sport' : ''), disabled: d > today || d < oldest, 'aria-pressed': d === S.day,
+      'aria-label': dmy(d, true) + (full ? ', zählt' : '') + (sport ? ', Sport' : ''), style: `--p:${20 * daily(x)}`, onclick: () => { S.day = S.view = d; draw(); } }, el('b', {}, new Date(d * DAY).getUTCDate()), el('i')));
+  }
+  return el('div', { class: 'group week' }, el('div', { class: 'row' },
+    el('button', { id: 'month', class: 'grow', 'aria-expanded': S.month, 'aria-label': S.month ? 'Nur die Woche zeigen' : 'Ganzen Monat zeigen', onclick: () => { S.month = !S.month; draw(); } }, `${MONTHS[m]} ${y}`, icon('down')),
+    el('button', { id: 'back', class: 'round quiet', onclick: () => go(-1), disabled: first <= oldest, 'aria-label': 'Früher' }, icon('left')),
+    el('button', { id: 'forth', class: 'round quiet', onclick: () => go(1), disabled: first + length > today, 'aria-label': 'Später' }, icon('right'))), el('div', { class: 'cal' }, cells));
+}
+
+function drawDays() {
+  const i = S.info, d = dayOf(S.day), near = S.day >= now() - 1 && S.day <= now(), t = new Date(S.day * DAY);
+  const date = `${WLONG[(S.day + 3) % 7]}, ${t.getUTCDate()}. ${MONTHS[t.getUTCMonth()]}`;
+  const local = f => () => { const x = S.habits.days[S.day - S.habits.start]; if (x) f(x); };
+  const toggle = (h, name, v, now, act) => el('button', { id: `h${h.n}${v}`, class: 'round mark' + (v === 2 ? ' no' : ''), 'aria-label': name, 'aria-pressed': now === v, onclick: () => act(now === v ? 0 : v) }, icon(v === 1 ? 'yes' : 'no'));
+  const row = (h, small) => {
+    const now = h.bit ? d.marks >> h.bit & 1 : mark(d, h.mark), at = h.mark === 6 ? 13 : 2 * h.mark;
+    const act = h.bit ? v => change('habits', { op: 'weekly', day: S.day, habit: h.habit, value: v }, '', local(x => x.marks = x.marks & ~(1 << h.bit) | v << h.bit))
+      : v => change('habits', { op: 'mark', day: S.day, which: h.mark, value: v }, '', local(x => x.marks = x.marks & ~(3 << at) | v << at));
+    return el('div', { class: 'line', style: '--hue:' + h.hue, role: 'group', 'aria-label': h.n }, el('i', { class: 'dot' }), el('span', { class: 'grow' }, h.n, small && el('small', {}, small)), ...(COPY ? [el('span', { class: 'round mark' + (now ? ' on' : '') + (now === 2 ? ' no' : ''), style: now ? '' : 'background:none', role: 'img', 'aria-label': ['Offen', 'Ja', 'Nein', 'Offen'][now] }, now ? icon(now === 1 ? 'yes' : 'no') : '–')]
+      : [!h.bit && toggle(h, 'Nein', 2, now, act), toggle(h, 'Ja', 1, now, act)]));
+  };
+  const habit = n => HABITS.find(h => h.n === n), monday = S.day - (S.day + 3) % 7, current = now() - monday < 7;
+  const week = (n, goal) => { const h = habit(n); let c = 0; for (let k = 0; k < 7; k++) c += dayOf(monday + k).marks >> h.bit & 1; return row(h, current ? `${c} von ${goal} diese Woche` : `${c} Mal in dieser Woche`); };
+  const weight = el('input', { id: 'weight', class: 'short num', inputmode: 'decimal', enterkeyhint: 'done', autocomplete: 'off', placeholder: '–', 'aria-label': 'Gewicht in kg', value: d.weight ? kg(d.weight) : '',
+    onkeydown: e => e.key === 'Enter' && weight.blur(), onchange: () => {
+      const v = weight.value.trim() ? decimal(weight.value) : 0;
+      if (Number.isNaN(v) || (v && (v < 30 || v >= 250))) { weight.value = d.weight ? kg(d.weight) : ''; return note('Gewicht: 30 bis 249.99 kg'); }
+      change('habits', { op: 'weight', day: S.day, value: Math.round(v * 100) }, v ? 'Gewicht gespeichert' : 'Gewicht gelöscht', local(x => x.weight = Math.round(v * 100)));
+    } });
+  return [
+    el('div', { class: 'top' }, el('div', {}, el('h1', {}, near ? when(S.day) : dmy(S.day)), el('p', {}, date + (t.getUTCFullYear() === new Date(i.today * DAY).getUTCFullYear() ? '' : ` ${t.getUTCFullYear()}`))),
+      S.day !== i.today && el('button', { onclick: () => { S.day = S.view = i.today; draw(); } }, i.today === now() ? 'Heute' : 'Neuster Tag')),
+    el('div', { class: 'group streak num' }, el('b', {}, i.streak), el('span', {}, el('b', {}, i.streak === 1 ? 'Serientag' : 'Serientage'), `, Rekord ${i.best}, Joker ${i.jokers}`),
+      el('div', { class: 'row' }, el('span', { style: 'flex:none' }, `Level ${i.level}`), el('div', { class: 'bar grow', role: 'img', 'aria-label': `${i.into} von 300 Punkten` }, el('i', { style: `width:${i.into / 3}%` })))),
+    calendar(),
+    el('h2', {}, 'Täglich'), group(...['Schlaf', 'Hydration', 'Lesen', 'Verzicht'].map(n => row(habit(n)))),
+    el('h2', {}, 'Mahlzeiten'), group(...['Frühstück', 'Mittagessen', 'Abendessen'].map(n => row(habit(n)))),
+    el('h2', {}, 'Wöchentlich'), group(week('Sport', i.sport), week('Meditation', i.meditate)),
+    el('h2', {}, 'Körper und Training'), group(COPY ? line('Gewicht', '', el('b', { class: 'num', style: 'padding-right:8px' }, d.weight ? kg(d.weight) + ' kg' : '–')) : line('Gewicht', '', weight, el('span', { class: 'unit' }, 'kg')),
+      ...S.log.filter(e => e.day === S.day).map(e => entryItem(e, S.train.m[e.slot].name)), !COPY && addLine('Training nachtragen', () => editEntry(null, S.day)))];
+}
+
+// ------------------------------------------------------------------------------ Verlauf
+const timed = m => m.kind === CARDIO || m.kind === WARMUP;
+const label = m => m.name + (m.kind === WARMUP ? ' (Aufwärmen)' : '');
+const top = e => Math.max(0, ...e.kg.filter((_, i) => e.reps[i] > 0));
+const effort = e => {
+  if (timed(S.train.m[e.slot])) return e.value + ' min';
+  const same = e.kg.every(k => k === e.kg[0]), even = e.reps.every(r => r === e.reps[0]);
+  return same ? `${kg(e.kg[0])} kg, ${even ? `${e.sets} × ${e.reps[0]}` : e.reps.join(' / ')}` : e.kg.map((k, i) => `${kg(k)}\u00a0×\u00a0${e.reps[i]}`).join(', ');
+};
+const entryItem = (e, title) => COPY ? line(title, effort(e)) : tapLine(title, effort(e), () => editEntry(e));
+
+function chart(points, unit) {                               // eine Reihe: Tag und Wert
+  const svg = el('svg:svg', { class: 'chart', role: 'img', 'aria-label': `Kurve mit ${points.length} Einträgen, die Werte stehen in der Liste darunter` }), tip = el('p', { id: 'tip', class: 'num' });
+  const show = p => tip.textContent = `${dmy(p[0], true)}: ${p[1]} ${unit}`;
+  const paint = () => {
+    const w = svg.clientWidth, h = 210; if (!w) return;
+    let lo = Math.min(...points.map(p => p[1])), hi = Math.max(...points.map(p => p[1]));
+    const raw = Math.max(hi - lo, hi * .04, 1) / 3, ten = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].map(k => k * ten).find(k => k >= raw);
+    lo = Math.max(0, Math.floor(lo / step) * step); hi = Math.ceil(hi / step) * step; if (hi === lo) hi = lo + step;
+    const a = points[0][0], b = points.at(-1)[0], L = 52, R = 18, T = 12, B = 26;
+    const x = d => b === a ? (L + w - R) / 2 : L + (d - a) / (b - a) * (w - L - R), y = v => T + (hi - v) / (hi - lo) * (h - T - B);
+    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    const kids = [];
+    for (let v = lo; v <= hi + step / 9; v += step) kids.push(el('svg:line', { x1: L, x2: w - R, y1: y(v), y2: y(v), stroke: 'var(--line)' }), el('svg:text', { x: L - 8, y: y(v) + 4, 'text-anchor': 'end' }, String(+v.toFixed(2))));
+    kids.push(el('svg:text', { x: L, y: h - 6 }, dmy(a, true).slice(3)));
+    if (b > a) kids.push(el('svg:text', { x: w - R, y: h - 6, 'text-anchor': 'end' }, dmy(b, true).slice(3)));
+    kids.push(el('svg:path', { d: points.map((p, i) => `${i ? 'L' : 'M'}${x(p[0]).toFixed(1)} ${y(p[1]).toFixed(1)}`).join(''), fill: 'none', stroke: 'var(--go)', 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+    if (points.length <= 15) for (const p of points) kids.push(el('svg:circle', { cx: x(p[0]), cy: y(p[1]), r: 4, fill: 'var(--go)', stroke: 'var(--panel)', 'stroke-width': 2 }));
+    const line = el('svg:line', { y1: T, y2: h - B, stroke: 'var(--dim)' }), dot = el('svg:circle', { r: 6, fill: 'var(--ink)', stroke: 'var(--panel)', 'stroke-width': 2 });
+    const at = p => { for (const k of ['x1', 'x2']) line.setAttribute(k, x(p[0])); dot.setAttribute('cx', x(p[0])); dot.setAttribute('cy', y(p[1])); show(p); };
+    at(points.at(-1));
+    svg.replaceChildren(...kids, line, dot);
+    svg.onpointermove = svg.onpointerdown = e => { const px = e.clientX - svg.getBoundingClientRect().left; at(points.reduce((m, p) => Math.abs(x(p[0]) - px) < Math.abs(x(m[0]) - px) ? p : m)); };
+  };
+  watcher.disconnect(); watcher = new ResizeObserver(paint); watcher.observe(svg);
+  return [tip, svg];
+}
+let watcher = new ResizeObserver(() => {});
+
+function drawHistory() {
+  const used = [...new Set(S.log.map(e => e.slot))].map(s => S.train.m[s]).filter(m => m.kind !== FREE);
+  const order = [STRENGTH, WARMUP, CARDIO];
+  used.sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind) || a.name.localeCompare(b.name, 'de'));
+  if (S.curve !== 'weight' && !used.some(m => m.slot === +S.curve)) S.curve = 'weight';
+  const from = S.span ? S.info.today - S.span : -1, body = S.curve === 'weight', m = body ? null : S.train.m[S.curve];
+  const entries = body ? [] : S.log.filter(e => e.slot === m.slot && e.day >= from);
+  const points = body ? S.habits.days.map((d, i) => [S.habits.start + i, d.weight / 100]).filter(p => p[1] && p[0] >= from)
+    : entries.map(e => [e.day, timed(m) ? e.value : top(e) / 100]).filter(p => p[1]);
+  const pick = el('select', { id: 'curve', 'aria-label': 'Verlauf von', style: 'background-color:var(--panel);font-weight:600', onchange: e => { S.curve = e.target.value; S.all = false; draw(); } }, options([['weight', 'Körpergewicht'], ...used.map(m => [m.slot, label(m)])], S.curve));
+  const out = [el('div', { class: 'top' }, el('h1', {}, 'Verlauf')), pick,
+    el('div', { class: 'seg', style: 'margin:12px 0' }, [[90, '3 Monate'], [365, '1 Jahr'], [0, 'Alles']].map(([v, n]) => el('button', { id: 'span' + v, 'aria-pressed': v === S.span, onclick: () => { S.span = v; draw(); } }, n)))];
+  const unit = m && timed(m) ? 'min' : 'kg';
+  if (points.length) {
+    const diff = +(points.at(-1)[1] - points[0][1]).toFixed(2), most = Math.max(...points.map(p => p[1])), n = v => String(v).replace('-', '−');
+    out.push(group(el('div', { class: 'stats num' }, [[points.at(-1)[1], 'Zuletzt'], [most, body ? 'Höchstes' : timed(m) ? 'Längstes' : 'Bestwert'], [(diff > 0 ? '+' : '') + n(diff), 'Veränderung']].map(([v, t]) => el('div', {}, el('b', {}, v, el('small', {}, ' ' + unit)), t))), ...chart(points, unit)));
+  } else out.push(group(el('p', { style: 'padding:20px 16px;margin:0' }, 'In dieser Zeit gibt es keine Einträge.')));
+  const rows = (body ? points : entries).slice().reverse(), some = S.all ? rows.slice(0, 200) : rows.slice(0, 6);
+  if (rows.length || !body) out.push(el('h2', {}, 'Einträge'), group(
+    ...some.map(x => body ? tapLine(when(x[0]), '', () => { S.day = S.view = x[0]; S.tab = 'days'; draw(); scrollTo(0, 0); }, el('b', { class: 'num' }, `${x[1]} kg`)) : entryItem(x, when(x.day))),
+    rows.length > some.length && !S.all && el('button', { class: 'line', style: 'color:var(--go);font-weight:600', onclick: () => { S.all = true; draw(); } }, 'Alle anzeigen'),
+    !body && !COPY && addLine('Training nachtragen', () => editEntry(null, S.info.today, m.slot))));
+  return out;
+}
+
+// Neuer Eintrag oder bestehender. Pro Tag und Übung gibt es genau einen.
+function editEntry(e, day, slot) {
+  const t = S.train, active = new Set([...t.order, ...t.r.flatMap(r => r.slots)]), list = t.m.filter(m => active.has(m.slot));
+  const date = el('input', { type: 'date', min: ymd(S.info.today - 366), max: ymd(S.info.today), value: ymd(e ? e.day : day), disabled: !!e });
+  const pick = el('select', { disabled: !!e }, options((e ? [t.m[e.slot]] : list).map(m => [m.slot, label(m)]), e ? e.slot : slot ?? list[0]?.slot));
+  const box = el('div'), warn = el('p', { class: 'bad', role: 'alert' });
+  let sets = [];
+  const machine = () => t.m[pick.value];
+  const paint = () => {
+    const m = machine(); if (!m) return;
+    if (timed(m)) { box.replaceChildren(...field('minutes', 'Dauer in Minuten', el('input', { inputmode: 'numeric', value: sets[0].value, oninput: x => sets[0].value = x.target.value }))); return; }
+    const cell = (i, key, name, mode) => el('input', { inputmode: mode, 'aria-label': `${name}, Satz ${i + 1}`, value: sets[i][key], oninput: x => sets[i][key] = x.target.value });
+    box.replaceChildren(el('div', { class: 'sets', style: 'margin-top:14px' }, el('span'), el('span', { class: 'dim' }, 'Gewicht in kg'), el('span', { class: 'dim' }, 'Wiederholungen'),
+      sets.flatMap((_, i) => [el('b', {}, i + 1), cell(i, 'kg', 'Gewicht', 'decimal'), cell(i, 'reps', 'Wiederholungen', 'numeric')])),
+      el('div', { class: 'row', style: 'margin-top:8px' }, el('button', { type: 'button', class: 'grow', disabled: sets.length < 2, onclick: () => { sets.pop(); paint(); } }, 'Satz weniger'),
+        el('button', { type: 'button', class: 'grow', disabled: sets.length > 5, onclick: () => { sets.push({ ...sets.at(-1) }); paint(); } }, 'Satz mehr')));
+  };
+  const fill = () => {
+    const m = machine(); if (!m) return;
+    sets = e ? (timed(m) ? [{ value: e.value }] : e.kg.map((k, i) => ({ kg: kg(k), reps: e.reps[i] })))
+      : timed(m) ? [{ value: m.value }] : Array.from({ length: m.sets }, () => ({ kg: kg(m.value), reps: m.goal }));
+    paint();
+  };
+  const send = async (fields, done) => {
+    const d = e ? e.day : fromYmd(date.value);
+    if (await change('log', { op: 'entry', day: d, slot: pick.value, ...fields }, done)) dlg.close(); else warn.textContent = $('note').textContent;
+  };
+  const save = () => {
+    const m = machine(), d = e ? e.day : fromYmd(date.value);
+    warn.textContent = '';
+    if (!m || Number.isNaN(d)) return warn.textContent = 'Datum und Übung wählen';
+    if (!e && S.log.some(x => x.day === d && x.slot === m.slot)) return warn.textContent = 'An diesem Tag gibt es diese Übung schon. Öffne den Eintrag in der Liste, um ihn zu ändern.';
+    if (timed(m)) {
+      const v = decimal(sets[0].value);
+      if (!(v >= 1 && v <= 600 && Number.isInteger(v))) return warn.textContent = 'Dauer: 1 bis 600 ganze Minuten';
+      return send({ value: v }, 'Gespeichert');
+    }
+    const w = sets.map(s => decimal(s.kg)), r = sets.map(s => decimal(s.reps));
+    if (w.some(v => !(v >= 0 && v <= 500))) return warn.textContent = 'Gewicht: 0 bis 500 kg';
+    if (w.some(v => !Number.isInteger((v - w[0]) / 2.5))) return warn.textContent = 'Zwischen den Sätzen sind Schritte von 2.5 kg möglich';
+    if (r.some(v => !(Number.isInteger(v) && v <= 99)) || r.every(v => !v)) return warn.textContent = 'Wiederholungen: ganze Zahlen, mindestens eine';
+    send({ sets: sets.length, kg: w.map(v => Math.round(v * 100)).join(), reps: r.join() }, 'Gespeichert');
+  };
+  const remove = () => send(timed(machine()) ? { value: 0 } : { sets: 1, kg: 0, reps: 0 }, 'Eintrag gelöscht');
+  pick.addEventListener('change', fill);
+  fill();
+  open(e ? 'Eintrag ändern' : 'Training nachtragen', [...field('entry-day', 'Datum', date), ...field('entry-machine', 'Übung', pick), box, warn],
+    [e && el('button', { class: 'bad', onclick: remove }, 'Eintrag löschen'), el('button', { class: 'go', onclick: save }, 'Speichern')].filter(Boolean));
+}
+
+// ------------------------------------------------------------------------------ Programm
+const planText = m => timed(m) ? `${m.value} min` + (m.kind === WARMUP ? ' aufwärmen' : '') : `${kg(m.value)} kg, ${m.sets} × ${m.goal}`;
+const NAME_HINT = 'Höchstens 20 Zeichen, Umlaute zählen doppelt.';
+
+function drawProgram() {
+  const t = S.train, r = t.r[S.routine];
+  const list = (key, slots, routine, add) => {
+    const sort = S.sort === key && slots.length > 1, move = (s, by) => change('train', { op: 'move', slot: s, by, ...(routine === null ? {} : { routine }) });
+    return [el('div', { class: 'head' }, el('h2', {}, routine === null ? 'Ausdauer' : r.name), routine !== null && !sort && !COPY && el('button', { onclick: () => editRoutine(routine) }, 'Bearbeiten'), slots.length > 1 && !COPY && el('button', { id: 'sort-' + key, 'aria-pressed': sort, onclick: () => { S.sort = sort ? '' : key; draw(); } }, sort ? 'Fertig' : 'Sortieren')),
+      group(!slots.length && el('p', { style: 'padding:18px 16px;margin:0' }, 'Noch keine Übungen.'), ...slots.map((s, i) => { const m = t.m[s]; return sort ? line(m.name, '', el('button', { id: 'up' + s, class: 'round', disabled: !i, onclick: () => move(s, -1), 'aria-label': `${m.name} nach oben` }, icon('up')), el('button', { id: 'down' + s, class: 'round', disabled: i === slots.length - 1, onclick: () => move(s, 1), 'aria-label': `${m.name} nach unten` }, icon('down')))
+        : COPY ? line(m.name, planText(m)) : tapLine(m.name, planText(m), () => editMachine(m, routine)); }), !sort && !COPY && add)];
+  };
+  return [el('div', { class: 'top' }, el('h1', {}, 'Programm')),
+    el('div', { class: 'chips', role: 'group', 'aria-label': 'Routinen' }, t.r.map((x, i) => el('button', { id: 'routine' + i, 'aria-pressed': i === S.routine, onclick: () => { S.routine = i; S.sort = ''; draw(); } }, x.name)), !COPY && el('button', { onclick: () => editRoutine(null) }, '+ Neue Routine')),
+    ...list('strength', r.slots, S.routine, addLine('Übung hinzufügen', () => addMachine(S.routine))),
+    ...list('cardio', t.order.filter(s => t.m[s].kind === CARDIO), null, addLine('Ausdauerart hinzufügen', () => addMachine(null)))];
+}
+
+function editRoutine(index) {
+  const name = el('input', { maxlength: 20, autocomplete: 'off', value: index === null ? '' : S.train.r[index].name }), warn = el('p', { class: 'bad', role: 'alert' });
+  const r = S.train.r[index];
+  open(index === null ? 'Neue Routine' : 'Routine bearbeiten', [...field('routine-name', 'Name, zum Beispiel Leg Day', name), el('p', {}, NAME_HINT), warn], [r && S.train.r.length > 1 && el('button', { class: 'bad', onclick: () => sure(`«${r.name}» löschen?`, 'Der Verlauf der Übungen bleibt erhalten.', 'Löschen', () => change('train', { op: 'routine-remove', routine: index }, 'Routine gelöscht')) }, 'Routine löschen'), el('button', { class: 'go', onclick: async () => {
+    const f = { name: name.value.trim() };
+    if (!f.name) return warn.textContent = 'Name fehlt';
+    if (await change('train', index === null ? { op: 'routine-add', ...f } : { op: 'routine-name', routine: index, ...f }, 'Gespeichert')) {
+      if (index === null) S.routine = S.train.r.length - 1;
+      dlg.close(); draw();
+    } else warn.textContent = $('note').textContent;
+  } }, 'Speichern')].filter(Boolean));
+}
+
+// Felder für Gewicht oder Dauer, Sätze und Wiederholungen. read() liefert die Werte oder einen Fehlertext.
+function planFields(kind, m) {
+  const cardio = kind !== STRENGTH, locked = m && m.last;
+  const value = el('input', { inputmode: 'decimal', value: m ? (cardio ? m.value : kg(m.value)) : kind === WARMUP ? 10 : cardio ? 30 : 20, disabled: !!locked });
+  const sets = el('input', { inputmode: 'numeric', value: m ? m.sets : 3 }), goal = el('input', { inputmode: 'numeric', value: m ? m.goal : 10 });
+  return { nodes: [...field('plan-value', cardio ? 'Dauer in Minuten' : 'Gewicht in kg', value), locked && el('p', {}, 'Kommt vom letzten Training. Am Gerät passt du es beim Training an.'),
+    ...(cardio ? [] : [el('div', { class: 'pair' }, el('div', {}, field('plan-sets', 'Sätze', sets)), el('div', {}, field('plan-goal', 'Wiederholungen', goal)))])].filter(Boolean),
+  read: () => {
+    const v = decimal(value.value), out = {};
+    if (!locked) {
+      if (cardio ? !(Number.isInteger(v) && v >= 1 && v <= 600) : !(v >= 0 && v <= 500 && Number.isInteger(v / 2.5))) return cardio ? 'Dauer: 1 bis 600 ganze Minuten' : 'Gewicht: 0 bis 500 kg in Schritten von 2.5 kg';
+      out.value = Math.round(cardio ? v : v * 100);
+    }
+    if (!cardio) {
+      out.sets = decimal(sets.value); out.goal = decimal(goal.value);
+      if (!(Number.isInteger(out.sets) && out.sets >= 1 && out.sets <= 6)) return 'Sätze: 1 bis 6';
+      if (!(Number.isInteger(out.goal) && out.goal >= 1 && out.goal <= 50)) return 'Wiederholungen: 1 bis 50';
+    }
+    return out;
+  } };
+}
+
+function editMachine(m, routine) {
+  const name = el('input', { maxlength: 20, autocomplete: 'off', value: m.name }), plan = planFields(m.kind, m), warn = el('p', { class: 'bad', role: 'alert' });
+  const others = routine !== null && S.train.r.filter(r => r.slots.includes(m.slot)).length > 1;
+  open(m.name, [...field('machine-name', 'Name', name), ...plan.nodes, others && el('p', {}, 'Diese Übung ist in mehreren Routinen, die Änderung gilt überall.'), warn].filter(Boolean), [
+    el('button', { class: 'bad', onclick: () => sure(`«${m.name}» entfernen?`, routine !== null ? 'Sie verschwindet aus dieser Routine. Der Verlauf bleibt erhalten.' : 'Der Verlauf bleibt erhalten.', 'Entfernen',
+      () => change('train', { op: 'remove', slot: m.slot, ...(routine === null ? {} : { routine }) }, 'Entfernt')) }, 'Entfernen'),
+    el('button', { class: 'go', onclick: async () => {
+      const f = plan.read(), n = name.value.trim();
+      if (typeof f === 'string' || !n) return warn.textContent = n ? f : 'Name fehlt';
+      if (await change('train', { op: 'edit', slot: m.slot, ...(n === m.name ? {} : { name: n }), ...f }, 'Gespeichert')) dlg.close(); else warn.textContent = $('note').textContent;
+    } }, 'Speichern')]);
+}
+
+const CATALOG = ['Beinstrecker', 'Beinbeuger', 'Adduktoren', 'Abduktoren', 'Wadenheben', 'Brustpresse', 'Latzug', 'Rudern', 'Bizeps', 'Trizeps', 'Seitheben', 'Rotary Torso', 'Kniebeuge', 'Kreuzheben', 'Bankdrücken', 'Hip Thrust'];
+function addMachine(routine) {
+  const t = S.train, cardio = routine === null, inside = cardio ? t.order : t.r[routine].slots;
+  const known = t.m.filter(m => m.kind !== FREE && (m.kind === CARDIO) === cardio && !inside.includes(m.slot));
+  const box = el('div'), warn = el('p', { class: 'bad', role: 'alert' });
+  let plan, name, kind;
+  const pick = el('select', {}, options([...known.map(m => [m.slot, `${label(m)}, ${planText(m)}`]), ['new', cardio ? 'Neue Ausdauerart ...' : 'Neue Übung ...']]));
+  const fresh = () => {
+    if (pick.value !== 'new') { box.replaceChildren(); return; }
+    kind = el('select', { onchange: replan }, options([[STRENGTH, 'Kraft'], [WARMUP, 'Aufwärmen in Minuten']]));
+    name = el('input', { maxlength: 20, autocomplete: 'off', list: 'catalog' });
+    box.replaceChildren(...field('new-name', 'Name', name), el('datalist', { id: 'catalog' }, cardio ? [] : CATALOG.filter(n => !t.m.some(m => m.name === n)).map(n => el('option', { value: n }))), el('p', {}, NAME_HINT),
+      ...(cardio ? [] : field('new-kind', 'Art', kind)), el('div', { id: 'plan' }));
+    replan();
+  };
+  const replan = () => { plan = planFields(cardio ? CARDIO : +kind.value); box.querySelector('#plan').replaceChildren(...plan.nodes); };
+  pick.addEventListener('change', fresh);
+  fresh();
+  open(cardio ? 'Ausdauerart hinzufügen' : 'Übung hinzufügen', [...field('add-pick', 'Auswahl', pick), box, warn], [el('button', { class: 'go', onclick: async () => {
+    let f;
+    if (pick.value === 'new') {
+      const n = name.value.trim(); f = plan.read();
+      if (typeof f === 'string' || !n) return warn.textContent = n ? f : 'Name fehlt';
+      if (t.m.some(m => m.kind !== FREE && m.name === n && (m.kind === CARDIO) === cardio)) return warn.textContent = 'Diese Übung gibt es schon, wähle sie oben aus.';
+      f = { ...f, name: n, kind: cardio ? CARDIO : +kind.value };
+    } else f = { name: t.m[pick.value].name, kind: t.m[pick.value].kind };
+    if (await change('train', { op: 'add', ...f, ...(cardio ? {} : { routine }) }, 'Hinzugefügt')) dlg.close(); else warn.textContent = $('note').textContent;
+  } }, 'Hinzufügen')]);
+}
+
+// ------------------------------------------------------------------------------ Mehr
+function drawMore() {
+  const i = S.info, t = S.train;
+  if (COPY) {
+    const value = (n, small, v) => line(n, small, el('span', { class: 'num dim', style: 'padding-right:8px' }, v)), secs = v => v ? v + ' Sek.' : 'aus';
+    return [el('div', { class: 'top' }, el('h1', {}, 'Mehr')),
+      installer && el('button', { class: 'go wide', onclick: async () => { const p = installer; installer = null; await p.prompt(); draw(); } }, 'App installieren'),
+      el('h2', {}, 'Kopie auf diesem Handy'), group(value('Letzter Abgleich', '', stamp(copy.at)), tapLine('So gleichst du ab', '', howTo), tapLine('Backup-Datei öffnen', 'Falls der Abgleich nicht klappt', pickFile), tapLine('Habits als CSV', 'Für Excel oder Numbers', exportHabits),
+        tapLine('Kopie löschen', 'Nur auf diesem Handy, nicht auf dem Gerät', () => sure('Kopie löschen?', 'Die Daten auf dem Gerät bleiben. Du kannst jederzeit neu abgleichen.', 'Löschen', async () => { await COPY.clear(); start(); }))),
+      el('h2', {}, 'Wochenziele'), group(value('Sport', '', i.sport + ' Tage'), value('Meditation', '', i.meditate + ' Tage')),
+      el('h2', {}, 'Pausen beim Training'), group(value('Nach dem Satz', '', secs(t.pause[0])), value('Nach der Übung', '', secs(t.pause[1])))];
+  }
+  const goal = (n, habit, value) => {
+    const step = (by, name) => el('button', { id: `goal${habit}${name}`, class: 'round', disabled: value + by < 1 || value + by > 7, 'aria-label': `${n}: ${name}`, onclick: () => change('habits', { op: 'goal', habit, value: value + by }, 'Gilt ab dieser Woche', () => { S.info[habit === 1 ? 'sport' : 'meditate'] = value + by; }) }, icon(by > 0 ? 'plus' : 'minus'));
+    return line(n, 'Tage pro Woche', step(-1, 'weniger'), el('b', { class: 'num', style: 'width:20px;text-align:center', role: 'status', 'aria-label': `${n}: ${value}` }, value), step(1, 'mehr'));
+  };
+  const pause = (n, which) => {
+    const input = el('input', { id: 'pause' + which, class: 'short num', inputmode: 'numeric', enterkeyhint: 'done', autocomplete: 'off', maxlength: 3, 'aria-label': `${n}, Sekunden`, value: t.pause[which],
+      onfocus: () => input.select(), onkeydown: e => e.key === 'Enter' && input.blur(), onchange: () => {
+        const v = decimal(input.value);
+        if (!Number.isInteger(v) || v > 300 || (v && v < 5)) { input.value = t.pause[which]; return note('Pause: 5 bis 300 Sekunden, 0 schaltet sie aus'); }
+        change('train', { op: 'pause', which, value: v }, v ? `Pause: ${v} Sekunden` : 'Pause ausgeschaltet', () => { t.pause[which] = v; });
+      } });
+    return line(n, t.pause[which] ? '' : 'ausgeschaltet', input, el('span', { class: 'unit' }, 'Sek.'));
+  };
+  const file = el('input', { type: 'file', hidden: true, id: 'file', 'aria-label': 'Backup-Datei', onchange: e => { const f = e.target.files[0]; e.target.value = ''; if (f) restore(f); } });
+  return [el('div', { class: 'top' }, el('h1', {}, 'Mehr')),
+    el('h2', {}, 'Wochenziele'), group(goal('Sport', 1, i.sport), goal('Meditation', 6, i.meditate)),
+    el('h2', {}, 'Pausen beim Training'), group(pause('Nach dem Satz', 0), pause('Nach der Übung', 1),
+      line('Ton am Ende', '', el('button', { id: 'tone', class: 'switch', role: 'switch', 'aria-checked': t.tone, 'aria-label': 'Ton am Ende der Pause', onclick: () => { const on = !t.tone; change('train', { op: 'tone', value: +on }, '', () => { t.tone = on; }); } }))),
+    el('p', { style: 'margin:8px 16px;font-size:14px' }, '5 bis 300 Sekunden. 0: keine Pause.'),
+    el('h2', {}, 'Daten'), group(tapLine('Aufs Handy übernehmen', 'Zum Anschauen ohne Gerät', handOver), tapLine('Backup sichern', 'Alle Tage, Ziele und Trainings', backup), tapLine('Backup zurückspielen', 'Ersetzt alles auf dem Gerät', () => file.click()), tapLine('Habits als CSV', 'Für Excel oder Numbers', exportHabits)), file,
+    el('h2', {}, 'Gerät'), group(line('Akku', '', el('span', { class: 'num dim', style: 'padding-right:8px' }, i.battery < 0 ? 'unbekannt' : i.battery + '%')), line('Speicher', '', el('span', { class: i.storage ? 'dim' : 'bad', style: 'padding-right:8px' }, i.storage ? 'in Ordnung' : 'Fehler'))),
+    el('button', { class: 'wide', style: 'margin-top:28px;background:var(--panel)', onclick: async () => { try { await queue; await api('change', 'op=close'); finished(); } catch (e) { fail(e); } } }, 'Web-App beenden')];
+}
+const finished = () => { $('nav').hidden = true; app.replaceChildren(el('h1', {}, 'Web-App beendet'), el('p', {}, 'Alles ist auf dem Gerät gespeichert. Du kannst diese Seite schliessen.')); };
+
+// Backup: «HABITBK2», Länge und Bytes der Kennzahlen (JSON von «info»), Länge und Bytes der Habits, Länge und Bytes des Programms, dann alle Protokollblöcke
+const MAGIC = new TextEncoder().encode('HABITBK2');
+function pack() {
+  const size = b => new Uint32Array([b.byteLength]);         // Handys und Gerät: kleines Ende zuerst
+  const info = new TextEncoder().encode(JSON.stringify(S.info));
+  return new Blob([MAGIC, size(info), info, size(S.raw.habits), S.raw.habits, size(S.raw.train), S.raw.train, ...S.raw.log.map(s => s.data)], { type: 'application/octet-stream' });
+}
+async function backup() {
+  try {
+    await queue;
+    await loadInfo(); await loadHabits(); await loadTrain(); await loadLog(0);
+    if (window.habitDevice) return note('In dieser Vorschau gibt es keine Dateien');
+    download(pack(), `habit-backup-${ymd(S.info.today)}.bin`);
+    note('Backup gesichert');
+  } catch (e) { fail(e); }
+}
+// Übergibt eine Kopie an die App auf dem Handy: direkt von Seite zu Seite, nie über Adresse oder Internet.
+function handOver() {
+  if (window.habitDevice) return note('Das geht nur mit dem echten Gerät');
+  const file = queue.then(() => pack().arrayBuffer()), origin = new URL(APP).origin, win = window.open(APP + 'abgleich.html', 'habit-abgleich');
+  if (!win) return note('Der Browser hat das neue Fenster blockiert');
+  const hear = async e => {
+    if (e.source !== win || e.origin !== origin || e.data?.habit !== 'bereit') return;
+    removeEventListener('message', hear);
+    win.postMessage({ habit: 'daten', file: await file }, origin);
+  };
+  addEventListener('message', hear);
+}
+function download(file, name) {
+  const a = el('a', { href: URL.createObjectURL(file), download: name });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+}
+// Eine Zeile pro Tag. Strichpunkte und die Kennung am Anfang (BOM), damit Excel Spalten und Umlaute erkennt.
+function csv() {
+  const answer = ['', 'Ja', 'Nein', ''], { start, days } = S.habits;
+  const rows = days.map((d, i) => [ymd(start + i), ...HABITS.map(h => h.bit ? (d.marks >> h.bit & 1 ? 'Ja' : '') : answer[mark(d, h.mark)]), d.weight ? (d.weight / 100).toFixed(2) : '', counts(d) ? 'Ja' : 'Nein']);
+  return '\ufeff' + [['Datum', ...HABITS.map(h => h.n), 'Gewicht (kg)', 'Tag zählt'], ...rows].map(r => r.join(';') + '\r\n').join('');
+}
+async function exportHabits() {
+  try {
+    await queue; await loadHabits();
+    const text = csv();
+    if (window.habitDevice && !COPY) return open('CSV-Datei', [el('p', {}, 'In dieser Vorschau gibt es keine Dateien. So beginnt der Inhalt:'), el('pre', { style: 'overflow-x:auto;font-size:13px' }, text.split('\r\n').slice(0, 8).join('\n'))], []);
+    download(new Blob([text], { type: 'text/csv;charset=utf-8' }), `habits-${ymd(S.info.today)}.csv`);
+    note('CSV gespeichert');
+  } catch (e) { fail(e); }
+}
+function unpack(buffer) {
+  const b = new Uint8Array(buffer), v = new DataView(buffer), broken = () => { throw new Error('Das ist kein vollständiges Backup'); };
+  if (b.length < 16 || MAGIC.some((c, i) => b[i] !== c)) broken();
+  const take = at => { if (at + 4 > b.length) broken(); const n = v.getUint32(at, true); if (at + 4 + n > b.length) broken(); return [buffer.slice(at + 4, at + 4 + n), at + 4 + n]; };
+  const [info, h0] = take(8), [habits, a] = take(h0), [train, rest] = take(a);
+  try { if (!Number.isInteger(JSON.parse(new TextDecoder().decode(info)).today)) broken(); } catch { broken(); }
+  if (habits.byteLength < 272 || train.byteLength < 9) broken();
+  const count = new DataView(train).getUint32(4, true), [first, last] = segRange(count), log = [];
+  let at = rest;
+  for (let n = first; n <= last; n++) { const size = 18 * Math.min(SEG, count - n * SEG); if (at + size > b.length) broken(); log.push([n, buffer.slice(at, at += size)]); }
+  if (at !== b.length) broken();
+  const h = new DataView(habits), days = h.getUint32(8, true);
+  return { info, habits, train, log, text: days ? `${dmy(h.getInt32(4, true), true)} bis ${dmy(h.getInt32(4, true) + days - 1, true)}, ${count} Trainingseinträge` : 'ohne Tage' };
+}
+async function restore(f) {
+  let x;
+  try { x = unpack(await f.arrayBuffer()); } catch (e) { return note(e.message); }
+  sure('Backup zurückspielen?', `Inhalt: ${x.text}. Alles, was jetzt auf dem Gerät ist, wird ersetzt. Sichere es vorher, falls du es noch brauchst.`, 'Ersetzen', async () => {
+    await queue;
+    app.replaceChildren(el('h1', {}, 'Spiele zurück ...'), el('p', {}, 'Lass diese Seite offen und das Gerät an.'));
+    $('nav').hidden = true;
+    try {
+      await api('restore/check', x.habits); await api('restore/train', x.train);
+      for (const [n, data] of x.log) await api('restore/log?n=' + n, data);
+      await api('restore/habits', x.habits);
+      await loadAll(); note('Backup ist zurückgespielt');
+    } catch (e) { try { await loadAll(); } catch {} fail(e); }
+  });
+}
+
+// ------------------------------------------------------------------------------ Kopie auf dem Handy
+let installer = null;
+const stamp = at => { const t = new Date(at), two = n => String(n).padStart(2, '0'); return `${t.getDate()}.${t.getMonth() + 1}.${t.getFullYear()}, ${two(t.getHours())}:${two(t.getMinutes())}`; };
+const STEPS = ['Am Gerät: Übersicht, Seite «Web-App», OK.', 'Den QR-Code mit dem Handy scannen, beide im selben WLAN.', 'Auf der Seite unter «Mehr» auf «Aufs Handy übernehmen» tippen.'];
+const steps = () => el('ol', { style: 'margin:12px 0;padding-left:22px;line-height:1.5' }, STEPS.map(t => el('li', { style: 'margin:8px 0' }, t)));
+const howTo = () => open('Abgleichen', [steps(), el('p', {}, 'Die Kopie wird dabei ersetzt. Das Handy braucht kurz Internet.')], []);
+function pickFile() {
+  const input = el('input', { type: 'file', id: 'copy-file', hidden: true, onchange: async () => {
+    const f = input.files[0]; input.remove();
+    if (!f) return;
+    try { const file = await f.arrayBuffer(); unpack(file); await COPY.save({ at: f.lastModified || Date.now(), file }); await start(); note('Backup geöffnet'); } catch (e) { note(e.message); }
+  } });
+  document.body.append(input); input.click();
+}
+async function openCopy() {
+  copy = await COPY.load();
+  if (copy) {
+    try { copy.parts = unpack(copy.file); S.day = S.view = 0; return await loadAll(); } catch { note('Die Kopie ist nicht lesbar'); }
+  }
+  S.tab = 'days';
+  $('nav').hidden = true;
+  app.replaceChildren(el('h1', {}, 'Noch keine Daten'), el('p', { style: 'margin:8px 0 20px' }, 'Hier siehst du deine Habits und Trainings auch ohne Gerät und ohne Internet. Hol sie einmal vom Gerät:'), group(el('div', { style: 'padding:4px 16px' }, steps())),
+    el('div', { class: 'acts' }, el('button', { class: 'quiet', onclick: pickFile }, 'Backup-Datei öffnen'), installer ? el('button', { class: 'go', onclick: async () => { const p = installer; installer = null; await p.prompt(); openCopy(); } }, 'App installieren') : ''));
+}
+if (COPY) {
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); installer = e; if (!copy) openCopy(); else if (S.tab === 'more') draw(); });
+  document.addEventListener('visibilitychange', async () => { if (document.hidden) return; const c = await COPY.load(); if (c?.at !== copy?.at) start(); });
+}
+
+// ------------------------------------------------------------------------------ Rahmen
+const TABS = { days: ['Tage', drawDays], history: ['Verlauf', drawHistory], program: ['Programm', drawProgram], more: ['Mehr', drawMore] };
+function draw() {
+  const at = scrollY, chips = app.querySelector('.chips')?.scrollLeft || 0, focus = document.activeElement?.id;
+  $('nav').hidden = false;
+  $('nav').firstElementChild.replaceChildren(...Object.entries(TABS).map(([k, [n]]) => el('button', { id: 'tab-' + k, 'aria-current': k === S.tab && 'page', onclick: () => { S.tab = k; S.sort = ''; S.all = false; draw(); scrollTo(0, 0); } }, icon(k), n)));
+  app.replaceChildren(...[COPY && el('p', { id: 'copy', style: 'margin:0 0 12px;font-size:14px' }, `Kopie vom ${stamp(copy.at)}`), ...TABS[S.tab][1]()].filter(Boolean));
+  if (chips) app.querySelector('.chips')?.scrollTo(chips, 0);
+  if (focus && !dlg.open && focus !== 'weight') $(focus)?.focus({ preventScroll: true });
+  scrollTo(0, at);
+}
+// Zeichnet neu, aber nie unter dem Finger oder während jemand tippt: sonst ginge der Druck oder die Eingabe verloren.
+let held = false, due = false;
+function refresh() {
+  due = held || (app.contains(document.activeElement) && document.activeElement.matches('input'));
+  if (!due) draw();
+}
+const settle = () => setTimeout(() => { held = false; if (due) refresh(); }, 30);
+addEventListener('pointerdown', () => { held = true; }, true);
+for (const e of ['pointerup', 'pointercancel']) addEventListener(e, settle, true);
+app.addEventListener('focusout', () => setTimeout(() => { if (due) refresh(); }));
+function askCode(wrong) {
+  $('nav').hidden = true; if (dlg.open) dlg.close();
+  const input = el('input', { maxlength: 6, autocapitalize: 'none', autocomplete: 'off', autocorrect: 'off', spellcheck: 'false' });
+  app.replaceChildren(el('h1', {}, 'Code vom Gerät'), el('p', {}, wrong ? 'Der Code stimmt nicht mehr. Er ist jedes Mal neu.' : 'Er steht unter dem QR-Code.'),
+    el('form', { onsubmit: e => { e.preventDefault(); code = input.value.trim().toLowerCase(); try { sessionStorage.setItem('code', code); } catch {} start(); } }, ...field('code', 'Sechs Zeichen', input), el('button', { class: 'go wide', style: 'margin-top:14px' }, 'Öffnen')));
+}
+async function loadAll() {
+  await loadInfo(); await loadHabits(); await loadTrain(); await loadLog(0);
+  S.day = S.day || S.info.today; S.view = S.view || S.info.today;
+  draw();
+}
+async function start() {
+  if (COPY) return openCopy();
+  if (!code && !window.habitDevice) return askCode(false);
+  app.replaceChildren(el('p', {}, 'Lade Daten vom Gerät ...'));
+  try { await loadAll(); } catch (e) {
+    if (e instanceof Refused) return askCode(true);
+    app.replaceChildren(el('h1', {}, 'Keine Verbindung'), el('p', {}, e.message), el('button', { class: 'go wide', onclick: start }, 'Nochmals versuchen'));
+  }
+}
+start();
+}
+</script>
+</html>

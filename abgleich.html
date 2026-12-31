@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0b14">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Habit-Tracker: Abgleich</title>
+<style>
+body{margin:0 auto;max-width:480px;min-height:100dvh;box-sizing:border-box;padding:32px 20px;background:#0b0b14;color:#fff;font:17px/1.45 system-ui,sans-serif;color-scheme:dark;display:flex;flex-direction:column;justify-content:center}
+h1{font-size:32px;line-height:1.1;margin:0 0 8px;letter-spacing:-.02em}p{color:#a3a5bd;margin:0 0 28px}
+a{display:block;text-align:center;padding:14px;border-radius:14px;background:#2fd0a5;color:#04251c;font-weight:600;text-decoration:none}a[hidden]{display:none}a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+</style>
+<div role="status">
+<h1 id="title">Übernehme ...</h1>
+<p id="text">Lass die Seite des Geräts offen.</p>
+</div>
+<a id="open" href="app/" hidden>App öffnen</a>
+<script src="store.js" data-root="./"></script>
+<script>
+'use strict';
+{
+const say = (title, text) => { document.getElementById('title').textContent = title; document.getElementById('text').textContent = text; document.getElementById('open').hidden = false; };
+// Nur die Seite, die dieses Fenster geöffnet hat, und nur aus dem eigenen Netz
+const HOME = /^http:\/\/(127\.0\.0\.1|10(\.\d+){3}|192\.168(\.\d+){2}|172\.(1[6-9]|2\d|3[01])(\.\d+){2})(:\d+)?$/;
+const from = window.opener;
+const timer = setTimeout(() => say('Nichts erhalten', 'Öffne diese Seite über «Aufs Handy übernehmen» in der Web-App des Geräts.'), from ? 15000 : 0);
+addEventListener('message', async e => {
+  if (!from || e.source !== from || !HOME.test(e.origin) || e.data?.habit !== 'daten') return;
+  clearTimeout(timer);
+  const file = e.data.file;
+  const good = file instanceof ArrayBuffer && file.byteLength < 2e6 && new TextDecoder().decode(new Uint8Array(file, 0, Math.min(8, file.byteLength))) === 'HABITBK2';
+  if (!good) return say('Das hat nicht geklappt', 'Die Daten waren unvollständig. Versuch es nochmals.');
+  try { await window.habitCopy.save({ at: Date.now(), file }); say('Übernommen', 'Deine Daten sind jetzt auf diesem Handy, auch ohne Gerät und ohne Internet.'); }
+  catch { say('Das hat nicht geklappt', 'Der Browser konnte nicht speichern. Im privaten Modus geht es nicht.'); }
+});
+if (from) from.postMessage({ habit: 'bereit' }, '*');
+}
+</script>
+</html>
