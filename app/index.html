@@ -4,81 +4,102 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Habit-Tracker</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0b0b14">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src http:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#fbf8f1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src http:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <style>
-:root{color-scheme:dark;--bg:#0b0b14;--panel:#171824;--cell:#282a3b;--line:#25263a;--ink:#fff;--dim:#a3a5bd;--go:#2fd0a5;--on:#04251c;--sport:#ff5a4f;--bad:#ff8a80}
+/* Outfit, SIL Open Font License 1.1, auf die nötigen Zeichen gekürzt */
+@font-face{font-family:Outfit;font-weight:500 800;src:url(data:font/woff2;base64,d09GMgABAAAAADRAABQAAAAAbPwAADPPAAEZmgAAAAAAAAAAAAAAAAAAAAAAAAAAGoE8G8EMHE4/SFZBUoFgP01WQVJEBmA/U1RBVFQAglIvRBEICsYQtSkwtwABNgIkA4NwC4F6AAQgBYkAByAMBxtFYiXi7XOJ20E4n/PEjyLYOIASwEOjopRr3p/9/zlJZYhL+pk2rBxweo2VFUqRPG6jMbtHUFU12Y0K8g7vN00sbNH5Th4YqVSKt7BFlSqNV8SSFFWZq5BsIXudh+1BZxv2OtgDY9Cmqja6xwMvUqLj/rI/3spfmh9LLMV/kgIJ2jwLdY3if0UfhdaFj17I4HHB3Jkwv2PH4pt0wVnhERr7JJf0+Xez7/Ig5IVHBAgRR8I4hBDRGV/RjH3N5osmTP6a/WpPv0W5ValNodVWxT+HAOAf4LC9m7uxjSZ5CZxQBHFCYRTZn39+m3/BBFlZRdSj2gAFxAcoNghGI4gBaK/BtS7dvj/K39YqdS7/OatwUcb/LqIL4J8nYr//nd37zRGTRNTkIZuFZp5IgSGSGVLzpo1E4hGp25kJDBS+pJn0CM0ttWzrdyrLWJk+hSqFJM7yY4Ssy3tZjMUihvV4EcP8sJbX2de1vodmGpiWrdGyKf90OvqTm30vwgZJgMEGGxgYIECILJHvUp1ZqeVVV4lWtXbNdVeZr/hf0f912vfSlQS6Eghj8NjLPL8Qc7fVlv3qz/7Q9v/0W+XoNwEPwRYGRCAeefnaBoiGPhCfDmqLFGCM5v/KmlLq/zpN3XWu1JJepmReLreNGcZky9tLdStYMgJZEl9ICDD0P+5z4wRU0klAAYCTtd2L3m4fCpVSGKG/mALVPGGP+2VJW/Umv0RwxA4DZRDuTrg1pkS4wJ0QXbz0/1Qt2/nk8kRdJC5Cew307sEeZ8mh16VYObd+LvrBDAMGowAQvGeS2MDN0EVouQESN1Hk6ZFOOQ6pC+BF6kLIlWOsQq5CLjp3pV32LurK8P/vspJW9SXVaPvZma1ZSoDsMUXSV894Nc+ZaeSUd7NQn3LK0NSAmMCE5ixzBNjwX3tb3+e2xmXDMBRO8TIYCeYt9b/6bv999sRuyx1KZgsPEREJEiSI2PuW2fvdHmOtHIRq/6d+AsQRRyGWiL37Pxo4PNVW+olMOZeGOQJRoagikRRZUklTlKyCUlJSKuqKwVAstuJwlE2byrYdZY+ntPWUgYEyMj6CA8gi9300Dh1CBS4P4O2wal3XDxSYCMI/TVUTpBkmLr/2IkkST2gjz2d0epD6vNZkBykCADvaDh+3GuyAAoYIyDAh3Vbf2F9OAe954010acufg8vD4VvVVh3zBq7nvDtnld/Dg9Oumb+vaRo3Z9C7e7lndWaTMG3btmnd1XP5ttvC/dsn2zcLXxa9K4rb8Tq8u7zfUiN1tb7cHQ/a/0Hg1KYp7enOaO719MDi7ugz/cSkLz9YOVCIZeyzwYyVtS+2apsQaasPBCCqETQYqiyOuk3bLK4OR9+ZPTMzExcuTc2lHFgohx4pR54ox54t/cTSK6eSWAxAj34JoNi1VF2uBFBNlbaK9D8o/6kMm/5iwKgegFkEcIeOhgP37gWwCMWLY5WKni4tF+9Xism+p1Tcq5Xz1fFSJRtljKaQL8Ymgj1sUatcbnyq8NSF9qna3RNnWYutBYd2L/ZYEbyWEs+f6uD6tIuRhwq1uxodWbu3EGTECjZa6D5gE0Aur3LkamqudbM6YWBiYePg4uFPwQCgX+hLv4DZexR5nNFsO17s7WKXoc/Pu1Kzi5+u4lDVN9VrDZd9FyNBAgodWfAukBErQDseivAtlXvbKlPLXheozuZ80dqX3J6SNS7XAFbofdx4TWDe/iiUPo/ExCIRN02RQBpZ+HoCmZwEKafhTKkVtgprgez1eqPnnVz1AAD5rAtBxXKXrLicUaXPrgbXKlxnDEws7LnZH3EI1x7wx6AKQCc/de8B0Csjrfc8ofx5BAT2i+Gr4fiafS/zxuKbxx3qed1NTKi+rZGcMirW8kxGYbWEWCG0JFng/L1rl3zpH9KLNVg7K1qlS65aQh0DEwt7bFbp3xyxCzx8dzJ/pZ9bgwY1a49hG2vEKOqzcf2F2sODD8q1wbK8vX6wYoca/4+Mlc219HiOKQZ1n1L1vKDcanarpgC2FADD2tlmnhpPXEjdXfV48HMKr5TO4sBD+eJkgxgicRJII2v/rCYHkqRIW8UmGzvVdjprq1auKk+s5OZy1VC1yPWAgYmFjYOLh68g6bO84now2ZmMerP6kpmwsMhrE2sdD8UvsYBInAQSMklSpFHJJn/ZjOVWPX5XGN3KRgc+6MM59bZXNdvWGmrPAQCVH2gURSNFAikh1ydQFEWj1AonoblkUFUD0mh4IojKgZYbBMEIVlHQcgUtHOwIGJhY2AnxEEawS3j4SWDk1S24R0miEVwbMhmPovxXu8y6soEWA0EOlbzuY93A5ds9hB8qEK+foCOrbEdlAoo15P9sZa13dbspsqA4eW5abUlI23+1RLV+UcfAxMLGwcXDH/tttB4DvWn4Nv4cRV40c0h/BqBnSGPtTEigt2zhi7u1N0L7VKc+Ve/ffEHQ4dgGnWlo2N46Lv2C2ejaHXLXK/OjHTDP+cbttYBlbA99H3G591vNix3VwnXN/kT4oUIQl6Ija6/9IiNWgHaP3tQu5hjMpVh1MgABLFSvdLkeMDCxsJNkgKBxtzfWZY9GtzO2hQe3IvtCewrKDMkASoFg+gkVgM4ASgG/2g/0wrqCHnp1PS51Pd5Br/rNTbfFTsMh9r6tXUL1PQ/lkXXiNsuIFWy0OFVs7/aKDRdrjh0BAVjvxByMgYmFnQByySgFItiN7MEt4LstPeiFIwA9espvczWeYD1XGTIVtzOCrtZcZ85dLpdJ5dFmjx+bXpigP7u66PtWSX0RpeLroZRaoSMqcgyVV62mVy0Mfx8cx1w41/xKD3YjwsC0BWw3J8cOeaPI24Ed706192A3bw9uRfhu0xSUQVBgscoA9QDKrIzJZWWXNP+IzByfXXcfO8NWx8ZEP8kXusUCF85n703dvtXUxn/bow8MuqOnDDuub4y7pmOPLWqY6/MJ6iPWN3PdoYHLmbAFRVOY2XRGrBCacykX0UsFSzDeOAShtgRhYGJhz80u54hd4OG7k5n6xcNyib/v4RQ9nuKFWhxFa14TlF8dZnAjMexPNZ+vUR3EP1b4I60qC+rhT+yxxA4YvFG7DZWTx9HH73APDe5R9848d/PiqNZ6rLvCUz3Ac7nE2dK58WCAcTgfnNQvbpYqLIyBiYU9NrM1GDjizabPbU0egkTGHichuWQQMP+IDAyrrgTV1VNVDY7I41JfBF/yxTueG22x6HKoejNvywWchJeSX/iptlq2eIK6Gwo2xCZhYY/NpBRzsF+qZ/r6qRK8YOKCDrZbag9uRfhuy1GPRfVLICpm+VItAiI6hp4VZ/CH82nJphocqs43rRiRPBB0SRDUzoh/rik6Sm4hCg6mQcnREC9RLvd4Ndd5tUJWqjMGJhY2jjcr7Yo9wp+C0tVtAmwBVAIQZTM94Md9jktIv1vBocZaV0tTpjowMLE2dlzELamriF3Cw09CIt/7NWZQnJveT13a1XpJ/QRnimpGlKIjuNGRDbFJWNhukh3qG4V5QaUAgRBgz26pPXYrwneb8m92sa0IwCBodhKvBHDyGBM9eiZk+fNXgDLKZDhssE6rFeWNOmNgYmG7aePEkfB2iYUF9tmdzPVz2U2KhWc5pL8m2ocknPwiPS6SXHaJhy5b+WB1yDkB+Q/pOfVn7374pvyOnzSWPSvkZFvwWZJpIL/YL0i/w1ZvciSp79DIUmdJuroF0hTclrPKK4Ta7SiliCUG4n3+FIIDm3IfCMFZVl6lgegCv5U0SYQC9otWD/zD6eAwlHbcajypwgSnqXZWePDFjoSDy9hxb+ApS4Uur+jmuGnCl7UyPpAPTxJvWHmp5RFLeBUq67v9F2+Z+gvaYak+Ou74F7s3s8vpjaNrJbwye0b/eEvgh7HTohmUS56tRPEswZbjaqG+xZ6wav1XJhGzwbSnhy4dRoYazpE35gw7O2r73rT1PdxFgQk/kZdZIYEQOSYWQdw0RQJpZD0DIJOTIOU0nCm1wlZhLWyy8TzO4h6UgIGJhZ0Q/1+N0HYrxZ7dyB7cAr7bMgbNeTro1Lm7J0+9/SlpAQoz2u/SDuu8NmT7sTL/pfRQQWrxDh1ZRTgmI1aAdpaeC3fkehO2KNbhsJQ5riqX9X5U6VG4fkGyhDMvUXGdMTCxsJN2El4UsUt4+O5kdv0odsAlfCmhjWvmbpw2CHfs+62uO6jA/ydfhWPCukNAOQOQT10irL0pxBJnxArQ+pbHjgFg0HNc8geiwlfXzhdrhnXct9M//XHQ0vcYAP025MNJ1g86nLTPOt7zxU6U5n87TUVn/50Il0hbXyX1yFn+aEGdl/Nx3ZndzZ17Q6fbvXFQIYtM3DRFAgnZSZAi7UyRFViFNdlkY9hbnz5e83r55o8MmOu5YytxQhLddHH0xA4OxsDEwh6bTZ2cE+wCD5/AnfzUfcsr9RAX+ltPr1AYeXZJ7rDUa7sdiA3ehOHhKCJoASt4+gk2c2IoZ6bP9nk1A7+u46tOIfbg9QuVYhuOAk14xkQRT130C89tZGkUgZW8LyKh6ykk60ppl5g4n7XoRAP3GHCRlRiRL1uXdIX6S2iiB3SsczTsE4V3kM7ciNgi225yDuohqP1Cbay83XV46A/67j8lCiA2rud/LAg6QuZJfdlqQ/2iZDRcRFRRCFLM8yY35n3j0F6Nbeo64vjaiDhnfR2B4QJ0Fmaj41u4Um07jUaF6Fqf7AbOTfietZS2NN3YRVpKHzW6B0QnrCstrWy8ZWYnfqfpvLKXulhb6n2yS3QmszOxSAX90pL+7PhMC9gJ36ItpXRMhbr5O6mI2wses9XNIjN677rTXuvGxsadxZ6xNdzObZSu8yBHubXj3FcGOjx3bI2yWCFNR+026Qlb5/OyNeyTWmKaX+trBKEBgRCImIxZgoUIFS4SDh4RCRkVEwsbB5eQiJhEthw21Wog6RAInkCQIBIJGCam1ms+cmdPo+aldBdaRX4aQjKE0dR0G0Y0EoLbkDrYt13z1sezmnrGpzpzF586YX+q4s58J3HVYuJFFFWCVOU1JnaaJ9WFpMlTVkg5ow3iC2acpgYLYXP2yb+k4DyKg1LM2udvAuxjefaoHGrrLg++ENr26AIUXs3PiOf8evnlFYPpHTWEtR6HBNPPAU8wq5hkhXnWs4nVbGQNC6xlkSXmmJ1m7vl632gB/g6BVC/bXIf0DVAh+nw2ZyI5txOrAVdtzfyNRPzo5aEq/x7LdvQkJeooNm/i+lGwXc8nQUgjlqRZXlTD0fJ0Nr/8PvAiH9E7c4QsosiOq1zZ81WVcueYp6rYw4ZjmmZvpml5d5n0y1QlCJmmk5AgYP3ETOVzodubKTJTAtxsgFgVyp2wdau9BOjMqGxmpqhuFJlUEOxa71ImW5q42tto3nw8+4azqmky/9xLNQDcv2s9bKbXeK8exqeBUGW8IqBv0gS4eIPlMn5w9VtbQu6//SMFB+F26nnv/4ak02M8Pyzf86u3HaqdoAmxeoC1myHvfaqaEAjTZ2fhMMuVCcSrtBw2iTSJKZ00CtMedqBi0Jv00P23mQTAYTieZJ5YChkqOSzQY8BuQ4664qYp973Rbx/VAByF4P/1PxpaRo7NPPdZ4dH/NS1D9DHCh15Pv+S79j38tkG0pc1D7Vqb/j/bGvv3kRLwjuAKXicAPx8VburMbUv3vfKtGyuPPHbPpy4tXJivZ/VXvvClOx+rVZosfb+EIi/vvnaqnvnEc9946Ec1DQaTpcXXFujo6hsYGhl7Yu2pryk+TzEEWILEyfJEh4Ne0d9pt6sShDdAjCbZdPCpDB8npvO7BzdqETqFf9pXYPrv4PyX1udL6HW0FRDOY0R2IIikM4JPCKIp8oPF7ijivOjHFlLFPomBGoCVsAyTLM8fj6OXjBILBkhfz38FlW0sJoxNRizFnNk6eHLbsA2+SM2csAxbzFYsqH2LFubf1VUojDHCLLun65TyV75MpeblkkXBnIcS0gvjdZH28zFLMkeSv7WTWZFxNlbCbionWjcUZBycl20oh9K5XS99Pm98goH97c1H+GbN34/YBOuQbkAB348zRsqQGE7gF/wHuXvridBCTuHg1X4/M/oDOwn7CCMgX9ouhxR3B41G8K1+02Xq8JFiLlWjM1hhODiqx9iSJen9mcgocoy6yhBY6Hwiqjca/5jmTNdag2DIBJXmFLOKpruiUm7sO96ecbzNPZAdPqtlGULD2/CmjFxqqS8zubUJHRUgp5+HG0aTGZG6OzmkE7r9uRYU/W2IxvOet/sn0x8vjFn1AyuLGehVN72b5+vhaygyA7d1n4yrl4bAPnt6Qzj05XpYe2H2P3K7mPvexDWyWIfT9GRdr61GSjkGK3uhD1YyxL0jIuoQog3vVXObbkM/maYYTfM7l+CPYZDct6AaQaA3Oe7uCmKMCGNjOjaxF9+uEL6WYHfJCgo/Ya8Xso5ixs6zuzKWdWOw/4R1seoTQedziWF4tKF59+XoixuKPFfP+S4Wg6DtL9sMMVoz4MJr5j8W6bv/fu6esMDas1/TqKmFRk2i69gVuggcslseL0/Z+LDRpTh4wxyymW2Eu8/rXqfMsOq4XGz85i90nvPGWz99vv+82so1CHLyVDJqAnWe8GAlt7j/fzRs2Hiz3v003ngw05/zjkbS143gZELi5gd3sMUjjfW1uI2bStul3tIcxca+S/4xdx89hYkrHaJsUHc6YPbePtovw5PRnoXk5uGEl7vI9zsreEG1TlhfEFUCyytOErcoDxMrabQ5ZmS4nK6rsfo1/nnUlhaxmuW06dkZRzBa14+s/7YZcy9Vmbur+0avxzJ4BSxaz8OOAufsxBr/2b2D2TqUjdSWLKN9h+ufqz2Q3SMWRE/bPRQafxy6Fzx74elaO22591vX+OPm502NfGxXlCDp5AQ6Z97me+iuC93a6KoN/3e/yZPWKBQe29LIT9zhYs6j4PV3gw9EyOvTm9oaOk+EgUWjn1fFN9ZoPSdtr7LjKniUJfIdTwP/HTUYqjZ1uL+XsWHDBlp4nZ8S9ZtehNbdxha8j8lHIOdpfkHr9tpR/0v7Sgl/nS9JUsZvy5Xa3JFCspNWVo6kl2tQmqF1TtTF79jzD6ejOn0AUDCc6Zz7M2uYPWX4M+wrdI7dOPEzLxvjeH9WCq2n516+Aj/wXitphp97TmoRO08nU/U/bawnDBvDv/xx3gBejUxlvBHf5PglDNDCjEujygfFZxYcgHUf9JD2HIWnijEaFyGgMNR6+PO2WHc0Zfy9C3N/3DztpdR/qkqyhkd1R4ZEzpCd5ZTuPDCxzr7yt7RfIRDQiX6V1p3N1tqL9P3juQWzsaiydLw9YzjwCGrOM/SOom76SHwUZ7hcasWnL2U/Vn2ZY8wdUs2DZuCDl0YiKCs1qyjfG6c+yiHbrqM96jgozN58BZ27h7t0Py7JGhwdyoVDMUKf/uvaY7t8xd3XTnT6L5mDL7pzgLuXqGOB6Rtc39oVHq34CHTlGtX1J94RidihzKiheeNi+qQ4YKm5sZ/9aD4uilUwotZFEY+b97CKWJvbb495SLqhLhKwsjgSaU7fIkW4tkwpFuZZxKkBw43DYAVK5xKXlAvaU1Ppu6TMJdEZ5kq+pqVNmsjxQgMxQYkvkEiMZFJ8odxEmZyNfOaWgB9tezS1Mqldq5HVKVq9xzakcwtLi0ULUlNEC0uKlU/FaOa6j0sg2ZbblvErLZWVWNsi2+LXBJFhM9sqKLZmG1iG0iyUlJSL21NTxe7S8naxLmdV4oe0tIdWtlRTmxDvSEmROq2JStjMF5lT1AKGLX/mfNNf32dp4Slx/YTItkznPwc4i5IVc49lalHxWMLH9aSpxhuw2FYWB14m1UrT1xfVJFpXy9pk2RUqmYQx4WhmfvFfdF8pz8TtfrFi80UxDb8Tpn33UCLMUSzfbhUq1S0pw2i7xJl4Zv4GtJeWuSSpderqRKkzRULIT1TmEkVwdYLUMVyvwgSFkQR+8DFvJtW+IpFe1ZI2m3cqq0TSMqVSJJeVHj7teZFWmw68JsfFabX+yndqbdwAqGSr6G8e80fRNvNuZYVQnB8nE+dV8JRe0HD7TnvlVVPCc8F0OY3x19LSjmewE+JUHDoxfhAOhiMHiMniBGmulSVPrhWFvfp2Pi/H0YV9FJy4Hw6BozYRtTHFi+vAp97G3txsW7wN5KEy5qs18zK2NW4V0FO0EJujhmgp/G2N2zPUc+eqgSB8aP5NMXNMPDdyCIDbQ/WD4dG94Zm94dGD4fW3hzL7wqL7wkDkaUlQ4KLlZ8hBs77pQDWnK6/wv6Qn6UmaG1BCZv6xZDQ9YR+xyP+PkpDSxlKAz5gfscy+ypZmZJaH/mC7nW17klkRCrwoqhRSJ6yWOquUComezcsSdgi5WQY2ySpLyZIz8IqjNOgoQcFgEBRHe4vc/k3+jS32CSBDSQxs7o7As8WKlRWpUw3HYJVCgTpntywgi1a7XUVKayBoFP8ZwitGQRhK3eB+PaxWOHOf6phSeohao+kl0qY4DDpBPkUj9mq+mCHPmsfl0I5+L3qxP0Tzgovs4tvWYgcRKE2DXFmvViucTkVykkUWV5OMgdgd+VmLIm44IPpFvJzFIiYpSAzyfVMyDFXQwEKshJuTy4ll3hqA4aH9wVA/hJuYa24wA8909WK8Wn1ESxQqUpVxLf42/2q3/VRyoqU+NuOG3JIQV6dSxdVkmTzWwOJkiltE3KztA4W3QlsxNBpmKwQdiqRBUYfA0iDuaS4uYivuHwlHr+eKxDkcjj6Gtfuc/RxImLBPiCWRyZGjHSVKfwoRwCSQYzfB8IGx4IhSHNqOkrBTUimeFegdutpPvDr+YNFdn/RHwft1CNljtwn7xPlo7g5m9N1hO8GMLKZAkMXIbox4VTLqrXYFFmXoh4Q5DF6jdqliTi4nasI+AUJRcL1SWQ/DSodmwOp6hdJZoF5uo00RFHR64igNmuJAeKGnfKKwv3ds3lCCiwwLGoQuOcG/XHtvV7/9/bILMp3ZpO9XqrWnPwax94JrKEgbeLkmOXmlPJJGNgQFS1yTq0UMNl2RTpTEmaCrycnaPCJeEBAoWvOfS8yEy7LA0l5778Rcs94MEGTFImFxQojdn1h6HMuFRP72kERhcZEQjF8fn/P3Us0/S5uvj4PjB8cb3IUzFxTJR3Pmw2z4tiJ3p5J0P4G6FSd4e5FL5mzFHYu8fQiTmO7e/9eYPK1120JwxfPU1OzOCuL6ijljUxcOb+DLHKbDoNPP6rZOrnhpBZVobpprnqtIoEFltJvSfrPbdT1uY0ZmJNl0FOlvLmNmjTBVQncY9FJ1YoHAp9kNBhrXXwL+Hq4f/qS3vrSCiCTErOfN2DDOUQ4/lTeaoYDgVk363igTiAplzEAVT7X/31PrYVU5oc0KXqNgJ780LS0jlcxijNMoEFUezfbXT/EV6gfB4lwBvzBRlWitj/2hVLXv2grk4fHHw9atqnICiHj/7lD7l0Nzk2HwxHph+4n6E+ANSltv5nroyFymAltAY2hOEaHJy0j1qx/mU1LMMoFle/8qbc3So5on0TIbMYX7f4Cl1QpCUbBDLq9LKlWWjcxacjL6u+4JPEVWHhNvVqkUDqdCVUPZzqZSWdsoGUXevtHbwYIvzQ3vmm/orZdgAGahNDZBXGE8h5QOS/w4c8oiksgxQn0RJ15ayDE7hjwNZHVwIpIlLXKLiC2sFqit5FUeeAJyFdmjkAS8xypSIrOVyWxhMpamK7kMrDgVvfybyVlUaUVMfGWSSulwKJJbt0+tSoJWU7ZHUaCo7RT1xYKozCOAikqbb0r5vc6u7Zlv1BXVmNLjSP42L6KGq5ZQHQY95FCLubxYodoNhqlcIwFguH4Yr7cGWgNOd9o+K2AmoWfN+oYTxnnF52dy3mQqaPBcTXZShUBSKGMFqQRJt06f2jBaaBk2jbaB7wo50skclgKr3T6qWhXNDdC/epQPIbF5AqGmsDbH/oIfudaBPDX+PHVAVZEKff8m/umgh9bzVRjqFm6XJp/PVmHnEqz6RKYpZt3ZjvLs30jRWWUiTWVrk55EWJyUwv4/0OLGKCh1vVxhlu3MI8DZR33GoySYY6Qjkxz1iuQa6sWEouwCNSOmz74IfkeR8mh+CM8ehYzS1gni+yCnayQR2A53pJISI9aXcKSyaIoxKdOZ9T9gGWoJGdJD+nytlXo6QJj/aSp1vz8WsJ+SyN6t7mKzdg3tBt+cw5/jqbLKGCmzbsGtI2LgY9TUiyyKrIvUbMroJP0frEXhOrC4FbjxT4HtANKmpAXagq9js0TjBnHRp3DTfr+uXQaW7vAyWKH0WPH+w9iX8T+43dffnX630V+G/nzFv+qlu4ci8L6D0dE/vsUzlGxZhiJK7lRpE0t5IlOcmJ1jkPQ/Q63lyN8et2DPn125LNM6YVsRDBe1CdflsYyunz1nlHczGN8CVd1Qkaqbz5v8TMfPf3Ra0GPCmMCyWYsw1rgK4KiX10N6oiqnCkjPFm8uBstKJkvAxZZ03TLab0YjJEvS7yqkmoNzZmsOWRnktsxph2bP0RxsvSsRBR6XZOlyvbPRbkJiZKRhDHDx6AXe2V9vVFaMkUs/Gutrj71/e4iyd+p+rG89bQedawTGktXODtp01rWpvZSh29doHfyoFonJSsv1yUYvwHP1LE8koN0dgaaEW8jlGA8YR65+5MHmzwOPKssyrT3XlL22ZyrvrQxuZ84s+8KUiAXAtIei2kbx5akADHP/BwwaipJbeXkmXius5rcW5M3mwcWrczLXlzJmwqwi5H8Ri3E6YVWlWJtaFx9Xl5YaU2uLU/Mzwh8M77RTs3dS3lCUNDpF+ZbCHeQ42T/TU7AaHF6NjTbhcKZVKng/PKlDJ6OT4LRIMGPVGpKWJRLo83hxTHWkPSI9uYhMpkgJhKGVLb83oDTV4rjShERVhTKar0yawyIh9lEFShpGnaNVQBkhIN+92LwYhKN0zvhrOt3xNIEkTsVjl57JBBt5FT5/mxizj4GD9x0PV0eNkC7Vlbc4czEQRpr3mqeHWk5b3oPA1axW22yxklFeUJAI5Bmsye+5vT4gPOHYczhz3N5RuAYCjys+CFcIKmdEbeSzgkMWBYz1whDjos9/YBqIO+Y4yXaeLFjjrVnrDfgHh+qQxKOocnIJBBW/3pIHKkYlv0R92NOw0K+hm/HQsHFMyTZ1PCzsSXIs7LXBPFbJ07rzQw5OhP++UK9f+DvII635QyLnXgC5FwJM+s5sNyeJmfF/EiHxRohGE85xLohrh3/QDixjx46Ni6B2C7BPtmdeBjOBJpjC9MWocCbo+xu4nfwFRSAB9DRgSSjQt7UaNHrT57AFKrADVvNBbhOt5mN+MC4QBDx+Ea7hyu/TAWSPruwFNcLnPkNBntQsgNeGlCXgf9zVIum0+N5GIx75HB8EPgQhD2PUxg/xexyJKINTm8Zszvm5Mv/IoTyTbi1XWGnKXj/Xyfpdolmd2oXt7vX9c5/pYFYmfLTTOuvmyPycYNTx8A4//AOfwrP4dJ3d5+5JL+Pm3eq75Y69Cd/AF/Osb87re5cf3rtr2pK1bNOu3oE9u6U95tMBi4bQiWgj1XSgM/1oLfXSweHpGO3H8ZPDwYAjvrhZAjBRGL2oxE7cxF/8KAbEyXKjomk1jTqNNy1G3uwSuIJ4EhCAXoU/dN845yfd6DyF3Lqog9Z7n8Czw/DZrQx0Sp81aYgl8/BKoHxYn4X/hBFMDw/rlhMjHHtYD7JirEmr9sS1jtT1duH+BHzrumCajKKTyKhsB38jJ0Ijq6hNKebBf+IY/8wWPA2wWPoYFLX1oVY5XgfQORtNrdeIGdIgDjf8EQgW7205CNSaSf5olke02VDEy2Jyds6OUo8frpsEVWEnHQkfT2ZmL/Moswjq6r0KHk3BtK78gWFRTwz9EnI+uo5Q+GGOChkbBEkBrpasntZlnddFyiMZEe/I+Q7J6CqBTsCDYfdhXSVLSKQftqIXgtA3oo8qj9gQZYosOzUYFVVtXXIHcWuMN796bN0x6Jbs/VhQLjVoUv5YL2M9K9Jk8jMvbP5YnwsNjfe3lrX/rtATTycCwSvUybeAkca6DAS7jEo56Bp62MOG0ZNhQB/j8Ti4bGd5ld0eTnYZJEzAiwZnBXm10O2e7L//sCWhB9Hy5nwCUQjbY4wjaR+Om7xZXbuoiWTZ2iBJ7xZUwWXE1+fpv8Q7+PCorsG2LuHgJ2moqfX63L9YfD9ggkedSIk4P50eZOf9gyC4x4RwQFDT3wS+cxbcOkvrkGI7HWo6plI3oAEPHCT6oIkTAJX3Z34VIdAwB4ojCKwIyCVCgM+G98ZM5XrWrvKxiRXRmf44Dg7haApXkFdRAgeMdEHysM7Lce2Ny7w3/MSGtpucpQifcI/3JfepZpIghTeGBwhdFKod4MQhITJiq43VeCGMfsNwHFLMs+knWlEEF3YL7TtXqUs9xHAlQB7WvAeNGMOHtReVy+WCGPjm7O48xwPMBmNcKXkzOVyQcxv/H7z141RGOpn7FIttvWgXZN7ksqEhg82q2FTKILd0751d0szk5lIvj5hsNm0vtGkx/ul2LwIoTi3LQEoaSi3dMFn05OGHs6C9AOFrRKZQ+xhHKB3dwzJDGFkHnV5caIBmg7wHlQrIJvHwxUkUhpiK4EcMzMWE3+AJPcYXInCDLclYy2ch2ccxPMqPxL3skN3jbiWXxxAYwgLAw3qLmAoBsktG33kBvGfR+7v+dUL2X/XCnDvOo8D09rPJWY6IA0htbw2v5n/WT8kBrFoWje2/iOw/UUobhFiqdL9OUz90cIk9i3RNPPDttHs/1++B6s4QfkL8oWYMnp+RO920LVJX/oV9H2MRdW7ABij+aDC3S6eYdNz8GA/Ytl8MGxM9Yj689kMNyKNHDrdp/7NgW4ssn0JDhCTkKDvEojm81L1Y0IwRwjJqB1HdJdjXTxdVXUt+MAIsV3vFFKfAK8LuSLv/3rKwAPXR0L+CEEMBpLEu17m2ubONmPanLsBdP9S8U6HrTsRGT1YEj4sqSuVuL6jY2rSEyDbKo1EeKr1hoq13k2As9aLTbLSzKPPe0UE2i/pWNl3XlG1E1qfLIseOtm67DWOWyo+uLvQ1iHfczz1F20HiLnKnwqNsSWgKKg2O7HR9oJnO49JCsaGYINh3iRlkowip5CoU0JtGGzqaSthmBGFmKV2/qA/TQwDlMLGtki4NS91qxEep7ebak/RGkUL97B/htbRA/FT7n+9wr8hy+EC2GO3xYFEP6q+S1Ha1uoUpbGeaOtRsduVfhLHoS+FwFQwnQdafPmpfg54V1qmcxCGNT5GCaBYUlASEPfaqaz+6qXx2aeQKzn1zKzfGYnzJKkxte6WIYhJRLRaEBJTlg9JokISAWtfEryvgrvah1uipOMkV9ZmLM4WC+rnQHY0LdLIywR2h21IIMrVJrzBXkQ70Qpsx3B3UaM5qKYORjayVc8s4twhiCbjQGjWlVkyovY3KOXpV7R99fVVZGY+Lz0CzJ1A6lycPbV9U8Lo12NlcCWvRpBi4V476FbfLX1RR3Jx7hJq+wCkmAQXQSqrKzCGogHfCgXCJrxUAXVRWEVstOsh0s9SENCgDqjzAWxGSFWLXDuvJLV/QzzCFrBBYleQKWqCGqkEzH6AWPF0fASyXwKl6CyoNQ087p02aPy504yIoIPVPRYIv7pPaf5THLkPSTGRtL0f/UYX7CWN8HrceB2rfn1L0og122+WJ0S4TW2AI6ZhayCR2zC+pR7MmEQ4ypQ1t5cUs5FtX57NhJpjUoItT09AEkVzcpQhBS71fyiXh1Zm8LMtkWkuFWjoqjcnW9VKe2mRxLQrcdHzLtOuX69GgSKCAzMs9Jd45SqnVDXx69SnjaFyL1In48LMIOxoqDDn4LN/h5aODa9rWie9RUJRjygQbSKPtxzhET/R7GqEzxu6zop5HjUS5WFUYBD5er6PRhUy3yF/pK91Yua8AUHXiWv0BfZE+kHbexzbh7Onrn/acCYyqE04GSyiXz/TL7MrsWXZuXHS2T6GwJBVJHTxy7RAd61jQ8Ug/Y2edkxieP79xs/3GSX5bWcfdBB+Z7JVsKD/M+Tyoe+PTLK6KoYKhmyX8mmjCQz8Kx+g0YM0oUy/APMQPfhPzc5lly90zHVSL9Z4FAoLUKGciYP4+KzPadafGJ9BVfJYNycfXj/cfszYmvkN3ghB2C1AzpJZEBd5RoPaSgeFlNbl5nNzuBsxGLjO30w56Rkt4TnO+4aDauu73gNwdkQavSIkSW5gbCno1QA6DYCPav1oNBmVh0cz4HEVP4hv0YnyOlpbqTR0O0/LRIk0kuzQ2Qw1fIHg6fRLMfufgYdUBFP6xQG6r28J97eb4wDyZg2z9rIOubrX+Af3yC4ahQqlNWRZ9LvzjBlC2PUt9X+/lPqWUGK0ePXvaJPQ8YPCYIZ56LeUkOueaCCFZoSAXjUY0J8ayeTEvoRSWHsavKB/HUpoFCZit8p73MF7IaTxYF2uAmAxEHyL+M406Rg0p+DNv0qm61LKtWBZMaMnAvpbi8f8V1r6eaj3CW1fIGPoO8cgyfOHe0lnZakt/+7QMWEt1HqY4i+IoCCPMQxLZwpggepaNtcyUhkAd6nnRJwbTyrynwKWWglPS4kIqM4rCSCNCSw7U32MmWAlciNQFyTypMOY2tGpv49twTkL1lwI5l0hFYAsyWQRyUkcmhoFZ4cSIoOvy+abPM1yQpwlUyMwcsqt+lzmvqa08y+IzmVm473+2dcsZGDcEUwPTBPKs/RfrRESfG7xOKB0E/zEFJO+zJHwQR3ffnfLT4mrZA7gVIMdZ+XPJO2Keav0nAQfJzObaQb0xOAoyv6z34TcD7RNvGnipU79Pjug8Qi9/W/Z3aYebdl2Zj0LiORhjxFXw9RJnX0/U9dtLIL+sbvlnmbMlamNO+D3mlxNmP+mH4IIWnfj5b4hokB6DHWY6D6FJrZvK72Bzd3hophog8nySsD+GnvXciCi7d6G0N3gc3ggEuRAm83VKSPYLJF8TfSZlhS8dBH18d6pUBNZPmz/+u8TalhNVPJjAZ/4NuoMj4aL8QH3ax1hMMbdxbGETIQOTQ9p2S1hX0/hsoQU9etpUQ5pcKCgHl/uoaKAd56dFpOC5mvRzXHSppyQEZEcCk+ulPc19M8PzxYNwP06GMe4deX5zMJdO3yYbLpDxnk1flLk/F8mA/HIvItkzz+n9LaMQNRnSsa9h39EFHe2cmPOr8zmWoJRHNKkYnFFgQMG4zGIm4fV4USQqAgWRfXHljZ3lD/5kGsfoREkrCRgZBWAsYxvjVQaWHaFYgAvsJCS4N3I+czlBut2sMH4I5Ywjfndo3HnDDars0sS3RlKkEZjRq8HUyN8wTLGbOT9m4lUBr2J5KQIpPrBq6lX5u8tLfkyVLsVpN4CwEUxmSnoOv6kw4qIokH3sSxTM4tyg/lsrkXmho/iYt23f60sX3hTp3DakruwB+K2bOcwteLAEyT+HujakDPhUH2WoG5gMzm8MdtvISaXRFeLXPrtVRPTRTTwu9tSNYs1c8Q7j2xVQM81wwWR3Vd9FiGR/3dwHkH8ybvNNXIZ/7UA3Q1bWPbv/m8tbU3zJXpwDOB8lOplj/Fk/RZwlTfo9QueNtv6pTGVc0jz8nigB1c4A4wYqpDYrElNV2M5UprvibzBRTW2fuL4t+/NsuSLdErqgpaCD3fx4Wkn5xijeGjlcy9S2+/0ij4Es8rwow84LSE3L6MBlntBdGNBck2U3huj3wwiI1DzOWr8y3Mtv43880vf6lEfNCX2YZErqai/3Xcdxb5Hj+rxhY93qGHPMqYhMB41102aOdtbtaMIh+wMaI9FAnP4U6gsigvW4+MshW0v/bH4N8wErCyNKKC8kkTJV3ifJgcC2CMf3rPbpE4OMDHmJpnbSy6XocjMMrO7CDF2dH8LShqH1Scr0oS5IsFbuW9Ddcx18HbiVSnxMAj4ynVpBvI4GZzluX01d4hMkNuoJUaSKnESK4SgxRqsmFQZNpo6aShzLCgJOBEKcegCxiX8Rj4XNpieA3GfRMaNUtG21cg2jYeO8CDOy+jcR5brqsXc9Mt+JD0Ip8ow27fIWVpFXRxPiiIX1tuuiBt62J7/3Z37xUDWztC0Yy5b1RBts3aqNnrEu5hn/++XDiqvqoJp1pzXOdaDQ4un/vb/9uRJSAhceOAsj8wOx8XI4s7eJyMnIr83S0fJR1tcuCNb6XEVrtjCzdc6Wf1q3WxekO26K0VzXkHJpbth0eVwVuem3qpYEiGX/MtCOBnq+NhT/cBu0CnhDhda/EPwpdgfRwVY7X117FMtk1rabQysKAslkZ/pqp1pOwbYvEI8XpyRZcMaMVe/Tnm9O/zytOHuexjylMMpfC1gP1mesc9us86KMMYWnCNhq4KpMZrBYuhNLEYQCwGMYQ9Q6NlMD1wnuXRtSq833R9+1ZkFDirj4feyAc8q0xI/leDM7kwM2yxK2x4+w6LLnFfBDvUeFON4Zn1QQbjJlDAq0splQsqioJxGur09P43YM+RjotHP9FxDFIAh12bDkm2VymHj0ydoBM7njSJvJh4wD8HgxoTsYBvyd68NOdK27rrLEXRi07sDFnUUeoz8uZ2aQSp/n4ZO3gs3m5/kZ+xzLuu7ihwuy4Uv4wu8lXfoLD497AJ8/9XIQflw607Xgf5dR12PABAII/Lehs/C6gXTsqu629nG3Su2I0IfZdroOoHUq83SQ2Bk8p+iYEz+mnwhpzxxQeEqG0+VwEHNaWLiwDzUtWqbw1gjtNipm7pEzXK5h3wX1CG4aQlWw7ExZ7opm5WDRMCPrYZpIZyqZB4RejBbkq5n3SA5Fg6UeKBBNVamaJH1k2SQgc7S8XsB/wPIF7wsyn0X1BixHhHUNWiqEN0pkI4XWKLJ4QeUjFA1KJSGXaXzT+QMZwAIahAEZmMAGwTDDMWApIDtpEkiWGWA/00B/QE6vqjfo5YMLuoD8Qa8bI+ugQDtNVtqoTAI5BBoODSxMw8VAa2RxE3Bs+sm8uEadRO/P+AlXUA1uiUSViIUcXCJejmC1CwQ4DoCyP2QLMR7452WH6T7kPQtiOCyvCfLOGUOVQ94BOienVydSftV5u061Cnk9ZuSdLsqFr1OZaPQEOyadcTNPlznp15MhxDk9pdcXegZmgHSF7yBsKaYcBIIJaQDvhEb3AZlBr/sCOvxq8w1DAR1ukhzO2Q02a1UTDh83TvPg6CuoLGU0z3oWW45ndpYc1RIVP4Qiw6vqUkPjRUAapSbnpDYOB4fVlv3Jm8vZKhx1HEVuq+f5WGKB4fbz6zbSkmlL3HaZzq60anZtWQMPO3LuMDOepaHM2+OrBlgolxkVNv02XJ0hsHDHndc2fxUKuNhisfFJFGnlWl2wPi8zOdthdpQ7Bg6v4JU9fM7Aa2e4OYvWqyl23eim2c5Ki9dsryVVia0tTc0pfAMNFp2co8wKG0DGOeMTcsAiWh2io2RZVicqVHhj4uaKNWSuCNyoRGWlp9WNXzjL6lTbddXAbMLTcfa4GrbMGSmVtURhGyMvTzQ53jozNMNaeoosITXEzTdhRhYVbgvnvHB2pEqCPZPCOllvAVhXUTfw3MfVxsqFEWnugU2py+F1RSinZ8p8c2ZyW9OYs5HrsT0nF7RtXvzeMwA=) format("woff2")}
+/* --c und --t: Farbe einer Fläche und der Schrift darauf, gesetzt von paint() */
+:root{color-scheme:light;--bg:#fbf8f1;--ink:#14151f;--dim:#63646f;--panel:#efeadf;--cell:#e6e1d5;--line:#d5d1c6;--bad:#c9301e;--go:#00c78a}
+:root[data-dark]{color-scheme:dark;--bg:#10111c;--ink:#fbf8f1;--dim:#9c9db3;--panel:#1d1e2e;--cell:#25263a;--line:#34354a;--bad:#ff8a7a}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 html:has(dialog[open]){overflow:hidden}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif;overflow-x:clip}
-main{max-width:560px;margin:0 auto;padding:20px 16px 120px}
-h1{font-size:32px;line-height:1.1;margin:0;letter-spacing:-.02em}
-h2{font-size:15px;font-weight:600;color:var(--dim);margin:28px 16px 8px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.35 Outfit,system-ui,sans-serif;overflow-x:clip}
+main{--side:20px;max-width:560px;margin:0 auto;padding:20px 0 calc(88px + env(safe-area-inset-bottom))}
+main.plain{--side:0px;padding-inline:20px}
+h1,h2,b{font-weight:800}
+h1{font-size:34px;line-height:1.05;margin:0;letter-spacing:-.01em}
+h2{font-size:20px;margin:32px var(--side) 10px}
 p{margin:4px 0;color:var(--dim)}
-button,input,select{font:inherit;color:inherit;border:0;border-radius:14px;background:var(--cell);min-height:48px;padding:10px 16px}
-button{cursor:pointer;font-weight:600}button:disabled{opacity:.3;cursor:default}
-input,select{width:100%}input::placeholder{color:var(--dim)}
-select{appearance:none;padding-right:40px;text-overflow:ellipsis;background:var(--cell) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23a3a5bd' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center}
-:focus-visible{outline:2px solid var(--go);outline-offset:2px}
-svg.i{width:24px;height:24px;flex:none;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+button,input,select{font:inherit;color:inherit;border:0;border-radius:14px;background:var(--panel);min-height:48px;padding:10px 16px}
+button{cursor:pointer;font-weight:700}button:disabled{opacity:.3;cursor:default}
+input,select{width:100%}input::placeholder{color:inherit;opacity:.5}
+select{appearance:none;padding-right:44px;text-overflow:ellipsis}
+dialog select{background:var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23888' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center}
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+svg.i{width:24px;height:24px;flex:none;display:block;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+svg.h{width:34px;height:34px;flex:none;display:block;fill:currentColor}
 .num{font-variant-numeric:tabular-nums}.bad{color:var(--bad)}.dim{color:var(--dim)}
-.go{background:var(--go);color:var(--on)}.wide{width:100%}.quiet{background:none}
-.round{flex:none;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;display:grid;place-items:center}
+.go{background:var(--ink);color:var(--bg)}.wide{width:100%}.quiet{background:none}
+.round{flex:none;width:46px;height:46px;min-height:46px;padding:0;border-radius:50%;display:grid;place-items:center}
 .row{display:flex;gap:8px;align-items:center}.grow{flex:1}
-/* Gruppen: eine Fläche, Zeilen darin, sonst keine Rahmen */
-.group{background:var(--panel);border-radius:20px;overflow:hidden}
-.line{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:8px 8px 8px 16px;border-radius:0;background:none;text-align:left;font-weight:400}
-.line+.line{border-top:1px solid var(--line)}
-button.line{padding-right:16px}button.line:active{background:var(--cell)}button.line:focus-visible{outline-offset:-3px;border-radius:20px}
-.line .grow{line-height:1.3}.line small{display:block;color:var(--dim);font-size:14px}.line>svg.i{width:20px;height:20px;color:var(--dim)}
-.line.add{color:var(--go);font-weight:600}.line.add>svg.i{color:inherit}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--hue);flex:none}
-.mark{background:var(--cell);color:var(--dim)}.mark svg{width:20px;height:20px;stroke-width:2.6}
-.mark[aria-pressed=true],.mark.on{background:var(--hue);color:#10111a}.mark.no[aria-pressed=true],.mark.no.on{background:#5b5d75;color:var(--ink)}
-.short{width:104px;text-align:right;flex:none}.unit{color:var(--dim);width:36px;flex:none}
-.switch{flex:none;width:56px;min-height:32px;height:32px;border-radius:16px;padding:3px;margin-right:8px}.switch::before{content:"";display:block;width:26px;height:26px;border-radius:50%;background:var(--ink);transition:transform .15s}
-.switch[aria-checked=true]{background:var(--go)}.switch[aria-checked=true]::before{transform:translateX(24px)}
-/* Kopf mit Serie */
-.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px}
-.streak{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:center;padding:14px 18px}
-.streak>b{font-size:52px;line-height:1;letter-spacing:-.03em;grid-row:span 2}.streak span b{color:var(--ink)}
-.streak span{color:var(--dim);font-size:14px}.bar{height:6px;border-radius:3px;background:var(--cell);overflow:hidden}.bar i{display:block;height:100%;border-radius:3px;background:var(--go)}
-/* Kalender */
-.week{padding:8px 8px 12px;margin-top:12px}.week .row{gap:0;margin-bottom:4px}.week .row>.grow{display:flex;align-items:center;gap:6px;background:none;padding:0 8px}
-.week .row>.grow svg{width:18px;height:18px;color:var(--dim);transition:transform .15s}[aria-expanded=true] svg{transform:rotate(180deg)}
-.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}.cal>span{color:var(--dim);font-size:13px;padding-bottom:2px}
-.day{background:none;padding:3px 0;min-height:56px;border-radius:14px;display:grid;justify-items:center;gap:7px;align-content:start}
-.day b{position:relative;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:600;background:radial-gradient(circle,var(--panel) 15.5px,#0000 16px),conic-gradient(var(--go) calc(var(--p)*1%),var(--cell) 0)}
-.day.full b{background:var(--go);color:var(--on)}.day[aria-pressed=true] b{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--ink)}
-.day>span{display:flex;gap:4px;height:5px}.day i{width:5px;height:5px;border-radius:50%;background:var(--hue)}
-/* Umschalter und Routinen */
-.seg{display:flex;background:var(--panel);border-radius:14px;padding:3px}.seg button{flex:1;background:none;color:var(--dim);min-height:44px;padding:4px 10px;border-radius:11px}.seg button[aria-pressed=true]{background:var(--cell);color:var(--ink)}
-.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:3px 16px}.chips button{flex:none;background:var(--panel);color:var(--dim);border-radius:24px}.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.head{display:flex;align-items:center;justify-content:space-between;margin:20px 0 4px 16px}.head h2{margin:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.head button{flex:none;background:none;color:var(--go);padding:4px 10px;min-height:44px}.head button:last-child{padding-right:16px}
+/* Zeilen ohne Farbe */
+.line{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:8px var(--side);border-radius:0;background:none;text-align:left;font-weight:600}
+.group>.line{border-top:1px solid var(--line)}.group>.line:last-child{border-bottom:1px solid var(--line)}
+button.line:active{background:var(--panel)}button.line:focus-visible{outline-offset:-4px}
+.line .grow{line-height:1.25}.line small{display:block;color:var(--dim);font-size:15px;font-weight:500}.line>svg.i{width:18px;height:18px}
+/* Streifen: eine Fläche über die ganze Breite */
+.stripe{position:relative;background:var(--c);color:var(--t);transition:background-color .2s;isolation:isolate}
+.stripe .line{min-height:72px;border:0}.stripe .line .line,.stripe .sub .line{min-height:58px}.stripe small{color:inherit;font-weight:600}.stripe button.line:active{background:color-mix(in srgb,var(--t) 12%,transparent)}
+.stripe .name{font-size:22px;font-weight:800}.stripe .sub{padding-bottom:10px;--side:20px}.stripe .sub .line{padding-left:68px;min-height:54px;padding-block:4px}
+.flash::before{content:"";position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,var(--c) 45%,#fff);transform-origin:right;animation:sweep .35s ease-out both}
+@keyframes sweep{to{transform:scaleX(0)}}
+.pips{display:flex;gap:6px;margin-top:6px}.pips i{width:11px;height:11px;border-radius:50%;background:currentColor;opacity:.28}.pips i.on{opacity:1}
+.mark{background:none;box-shadow:inset 0 0 0 2px color-mix(in srgb,currentColor 38%,transparent)}.mark svg{stroke-width:3.4}
+.mark[aria-pressed=true],.mark.on{background:var(--t);color:var(--c);box-shadow:none}
+.stripe .round:not(.mark){background:color-mix(in srgb,var(--t) 14%,transparent)}
+.stripe input{background:color-mix(in srgb,var(--t) 12%,transparent);font-weight:800}
+.short{width:108px;text-align:right;flex:none}.unit{width:34px;flex:none}
+.switch{flex:none;width:60px;min-height:34px;height:34px;border-radius:17px;padding:4px;background:var(--cell)}.switch::before{content:"";display:block;width:26px;height:26px;border-radius:50%;background:var(--dim);transition:transform .15s}
+.switch[aria-checked=true]{background:var(--ink)}.switch[aria-checked=true]::before{transform:translateX(26px);background:var(--bg)}
+/* Kopf */
+.top>.row,.top .row button{flex:none}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 var(--side) 16px}
+.streak{display:flex;align-items:flex-end;gap:12px;margin:0 var(--side) 18px}.streak>b{font-size:88px;line-height:.78;letter-spacing:-.03em}
+.streak span{font-weight:700;line-height:1.2}.streak span:last-child{margin-left:auto;text-align:right}.jokers{display:flex;justify-content:flex-end;gap:5px;height:12px;margin-bottom:6px}.jokers i{width:11px;height:11px;background:currentColor;transform:rotate(45deg)}
+/* Kalender: der gewählte Tag ist umgekehrt, der Balken darunter zeigt, wie voll er war */
+.week{margin:0 calc(var(--side) - 8px) 22px}.week>.row{gap:0;margin-bottom:2px}.week>.row>.grow{display:flex;align-items:center;gap:6px;background:none;padding:0 8px}
+.week>.row svg{width:18px;height:18px}[aria-expanded=true] svg{transform:rotate(180deg)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}.cal>span{color:var(--dim);font-size:14px}
+.day{background:none;padding:3px;min-height:64px;border-radius:0;display:grid;gap:4px;align-content:start}
+.day b{display:grid;place-items:center;height:40px;border-radius:12px;font-size:17px}.day[aria-pressed=true] b{background:var(--ink);color:var(--bg)}
+.day u{height:6px;border-radius:3px;margin:0 5px;background:linear-gradient(90deg,var(--ink) calc(var(--p)*1%),var(--cell) 0);opacity:.45}.day.full u{background:var(--go);opacity:1}
+.day>span{display:flex;gap:4px;height:6px;justify-content:center}.day i{width:6px;height:6px;border-radius:50%;background:var(--c)}
+/* Umschalter und Routinen: aktiv ist umgekehrt, wie am Gerät */
+.seg{display:flex;margin:0 var(--side);background:var(--panel);border-radius:14px}.seg button{flex:1;padding:4px 10px;background:none}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px var(--side)}.chips button{flex:none}
+[aria-pressed=true]:is(.seg button,.chips button,.looks button){background:var(--ink);color:var(--bg)}
+.head{display:flex;align-items:center;margin:26px calc(var(--side) - 12px) 8px var(--side)}.head h2{margin:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.head button{flex:none;background:none;padding:4px 12px}
+.looks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 var(--side) 8px}.looks button{padding:8px 8px 12px;display:grid;gap:10px;text-align:center}.looks i{display:block;height:9px}.looks span{display:block;border-radius:8px;overflow:hidden}
+/* Ordnen */
+.sorter{position:relative}.sorter .stripe{display:flex;align-items:center;gap:12px;height:60px;padding:0 6px 0 var(--side);font-weight:800;font-size:20px;user-select:none;-webkit-user-select:none;cursor:grab}
+.sorter.move .stripe{transition:transform .16s}.sorter .stripe.up{transition:none;z-index:2;background:var(--ink);color:var(--bg);cursor:grabbing}
+.sorter.whole .stripe,.grab{touch-action:none}.grab{flex:none;width:60px;height:60px;padding:0;display:grid;place-items:center;background:none!important;cursor:inherit}
+.sorter .grow{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* Verlauf */
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:16px 16px 4px}.stats div{color:var(--dim);font-size:13px}.stats b{display:block;color:var(--ink);font-size:24px;line-height:1.15;letter-spacing:-.02em}
-.stats small{font-size:14px;font-weight:400;color:var(--dim);letter-spacing:0}
-svg.chart{display:block;margin-bottom:10px;width:100%;height:210px;touch-action:pan-y}svg.chart text{fill:var(--dim);font-size:13px}#tip{margin:8px 16px 0;color:var(--ink);font-size:14px}
+.pick{position:relative;margin-bottom:16px}.pick select{background:none;border-radius:0;min-height:72px;padding:0 60px 0 var(--side);font-weight:800;font-size:22px}.pick option{background:var(--bg);color:var(--ink);font-size:17px}.pick svg{position:absolute;right:20px;top:24px;pointer-events:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:24px var(--side) 8px}.stats div{color:var(--dim);font-size:15px}.stats b{display:block;color:var(--ink);font-size:28px;line-height:1.1;letter-spacing:-.02em}
+.stats small{font-size:14px;font-weight:600;margin-left:2px}
+svg.chart{display:block;width:calc(100% - 16px);margin:0 8px;height:220px;touch-action:pan-y}svg.chart text{fill:var(--dim);font-size:14px}#tip{margin:10px var(--side) 0;color:var(--ink);font-weight:700}
 /* Dialog: am Handy ein Blatt von unten */
-dialog{background:var(--panel);color:var(--ink);border:0;border-radius:24px;padding:8px 16px 20px;width:min(440px,100%);max-height:92dvh;overflow:auto}
-dialog::backdrop{background:#000a}dialog header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px}dialog header h2{font-size:21px;font-weight:700;color:var(--ink);margin:0;overflow-wrap:anywhere}
+dialog{--side:0px;background:var(--bg);color:var(--ink);border:0;border-radius:24px;padding:12px 20px 20px;width:min(440px,100%);max-height:92dvh;overflow:auto}
+dialog::backdrop{background:#000a}dialog header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px}dialog header h2{font-size:26px;line-height:1.1;margin:0;overflow-wrap:anywhere}
 @media(max-width:600px){dialog{margin:auto 0 0;max-width:none;width:100%;border-radius:24px 24px 0 0}}
-label{display:block;margin:14px 0 6px;color:var(--dim);font-size:14px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;margin:14px 0 6px;font-weight:700}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .acts{display:flex;flex-direction:column-reverse;gap:8px;margin-top:20px}.acts .bad{background:none}
-.sets{display:grid;grid-template-columns:20px 1fr 1fr;gap:8px;align-items:center}.sets span{font-size:14px;color:var(--dim)}
+.sets{display:grid;grid-template-columns:20px 1fr 1fr;gap:8px;align-items:center}.sets span{font-size:15px}
 /* Leiste unten */
-nav{position:fixed;inset:auto 0 0;background:#11121c;border-top:1px solid var(--line);z-index:2;padding-bottom:env(safe-area-inset-bottom)}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);z-index:4;padding-bottom:env(safe-area-inset-bottom)}
 nav div{display:grid;grid-template-columns:repeat(4,1fr);max-width:560px;margin:0 auto}
-nav button{background:none;border-radius:0;color:var(--dim);min-height:64px;padding:6px 0;font-size:13px;display:grid;justify-items:center;align-content:center;gap:3px}nav button:focus-visible{outline-offset:-4px;border-radius:16px}
-nav button[aria-current]{color:var(--ink)}nav button[aria-current] svg{color:var(--go)}
-#note{position:fixed;left:16px;right:16px;bottom:calc(80px + env(safe-area-inset-bottom));width:fit-content;max-width:min(480px,calc(100vw - 32px));margin:0 auto;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:24px;z-index:3;font-weight:600}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+nav button{background:none;border-radius:0;min-height:66px;padding:6px 0;font-size:14px;display:grid;justify-items:center;align-content:center;gap:3px}nav button:focus-visible{outline-offset:-5px}nav svg.i{stroke-width:2.4}
+nav button[aria-current]{background:var(--ink);color:var(--bg)}
+#note{position:fixed;left:16px;right:16px;bottom:calc(82px + env(safe-area-inset-bottom));width:fit-content;max-width:min(480px,calc(100vw - 32px));margin:0 auto;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:14px;z-index:5;font-weight:700}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <script src="../store.js" data-root="../"></script>
-<main id="app"></main>
+<main id="app" class="plain"></main>
 <nav id="nav" hidden aria-label="Bereiche"><div></div></nav>
 <div id="note" role="status" hidden></div>
 <dialog id="dlg"></dialog>
@@ -102,8 +123,28 @@ const el = (tag, props, ...kids) => {
   return e;
 };
 const ICON = { days: 'M7 3v3M17 3v3M4 9h16M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2', history: 'M4 19h16M5 14l4-4 4 3 6-7', program: 'M7 7v10M17 7v10M4 9.5v5M20 9.5v5M7 12h10', more: 'M4 8h8M18 8h2M4 16h2M12 16h8M15 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M9 13.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5',
-  yes: 'M5 12.5l4.5 4.5L19 7.5', no: 'M7 7l10 10M17 7L7 17', plus: 'M12 5v14M5 12h14', minus: 'M5 12h14', left: 'M14.5 6l-6 6 6 6', right: 'M9.5 6l6 6-6 6', down: 'M6 9.5l6 6 6-6', up: 'M6 14.5l6-6 6 6' };
+  sort: 'M5 9h14M5 15h14', yes: 'M5 12.5l4.5 4.5L19 7.5', no: 'M7 7l10 10M17 7L7 17', plus: 'M12 5v14M5 12h14', minus: 'M5 12h14', left: 'M14.5 6l-6 6 6 6', right: 'M9.5 6l6 6-6 6', down: 'M6 9.5l6 6 6-6', up: 'M6 14.5l6-6 6 6' };
 const icon = n => el('svg:svg', { class: 'i', viewBox: '0 0 24 24', 'aria-hidden': 'true' }, el('svg:path', { d: ICON[n] }));
+// Symbole und Farben wie am Gerät (icons.c, PALETTE in habit_ui.c), Reihenfolge wie hb_habit_t
+const NAME = ['Schlaf', 'Sport', 'Ernährung', 'Hydration', 'Gewicht', 'Lesen', 'Meditation', 'Verzicht'], SPORT = 1, FOOD = 2, WEIGHT = 4, MEDITATE = 6;
+const SIGN = ['M30 5C18 7 9 16 9 27C9 37 17 44 27 44C34 44 40 41 43 35C31 37 22 30 22 20C22 14 25 8 30 5Z',
+  'M5.4 16L6.6 16C8 16 9 17 9 18.4L9 29.6C9 31 8 32 6.6 32L5.4 32C4 32 3 31 3 29.6L3 18.4C3 17 4 16 5.4 16ZM13.4 10L15.6 10C17 10 18 11 18 12.4L18 21L30 21L30 12.4C30 11 31 10 32.4 10L34.6 10C36 10 37 11 37 12.4L37 35.6C37 37 36 38 34.6 38L32.4 38C31 38 30 37 30 35.6L30 27L18 27L18 35.6C18 37 17 38 15.6 38L13.4 38C12 38 11 37 11 35.6L11 12.4C11 11 12 10 13.4 10ZM41.4 16L42.6 16C44 16 45 17 45 18.4L45 29.6C45 31 44 32 42.6 32L41.4 32C40 32 39 31 39 29.6L39 18.4C39 17 40 16 41.4 16Z',
+  'M6.4 24L41.6 24C43 24 44 25 43.9 26.4C42.8 36 35 42 24 42C13 42 5.2 36 4.1 26.4C4 25 5 24 6.4 24ZM30.1 19L37 6.8C37.6 5.7 38.7 5.4 39.8 5.9L40.2 6.1C41.3 6.6 41.6 7.7 41 8.8L34.7 19.8C34.3 20.5 33.4 21 32.6 21L31.3 21C29.9 21 29.4 20.2 30.1 19Z',
+  'M22.2 5.2C23.2 3.9 24.8 3.9 25.8 5.2C33 14.5 39 22 39 29.5C39 38 32.4 44 24 44C15.6 44 9 38 9 29.5C9 22 15 14.5 22.2 5.2ZM17 29C15.6 29 14.6 30 14.9 31.4C15.7 35.4 18.5 38 22.5 38.8C24 39 25 38 25 36.8C25 35.7 24.3 35 23.2 34.7C21 34 19.7 32.8 19.1 30.7C18.8 29.6 18.1 29 17 29Z',
+  'M11 6L37 6C40 6 42 8 42 11L42 37C42 40 40 42 37 42L11 42C8 42 6 40 6 37L6 11C6 8 8 6 11 6ZM24 12C18.5 12 14.5 15 13 19C12.5 20.3 13.3 21.5 14.7 21.5L22.3 21.5L26.5 15.5L29.3 17.5L26.5 21.5L33.3 21.5C34.7 21.5 35.5 20.3 35 19C33.5 15 29.5 12 24 12Z',
+  'M4.2 9.3C10.5 6.3 17.3 7.1 21.7 10.3C22.2 10.7 22.5 11.4 22.5 12L22.5 36.8C22.5 39.3 21 40 19 38.8C15.4 37.2 10.9 36.8 6.4 37.8C4.4 38.5 3 37.5 3 35.4L3 11.4C3 10.6 3.5 9.7 4.2 9.3ZM43.8 9.3C37.5 6.3 30.7 7.1 26.3 10.3C25.8 10.7 25.5 11.4 25.5 12L25.5 36.8C25.5 39.3 27 40 29 38.8C32.6 37.2 37 36.8 41.6 37.8C43.6 38.5 45 37.5 45 35.4L45 11.4C45 10.6 44.5 9.7 43.8 9.3Z',
+  'M24 5C27.3 5 30 7.7 30 11C30 14.3 27.3 17 24 17C20.7 17 18 14.3 18 11C18 7.7 20.7 5 24 5ZM20 19L28 19C31 19 32.5 20.5 33.2 23L35.3 30L41 32.5C42.7 33.3 43.3 34.7 42.7 36C42 37.3 40.7 37.6 39 37L32.5 34.5L31 31L31 34C36 35 40 36.6 40 39.7C40 42.3 37.5 43 34 43L14 43C10.5 43 8 42.3 8 39.7C8 36.6 12 35 17 34L17 31L15.5 34.5L9 37C7.3 37.6 6 37.3 5.3 36C4.7 34.7 5.3 33.3 7 32.5L12.7 30L14.8 23C15.5 20.5 17 19 20 19Z',
+  'M24 6.4a17.6 17.6 0 1 1 0 35.2a17.6 17.6 0 1 1 0-35.2M11.6 11.6L36.4 36.4'];
+const sign = h => el('svg:svg', { class: 'h', viewBox: '0 0 48 48', 'aria-hidden': 'true' }, el('svg:path', h === 7 ? { d: SIGN[h], fill: 'none', stroke: 'currentColor', 'stroke-width': 5.6 } : { d: SIGN[h], 'fill-rule': 'evenodd' }));
+const PALETTE = [
+  { n: 'Pop', hue: ['#3f6bff', '#ff4b33', '#ffbc00', '#12b5f5', '#ff8a1f', '#9a58ff', '#ff5cb4', '#00c78a'], second: '#ff9a6b' },
+  { n: 'Abendrot', flow: true, hue: ['#ffe873', '#ffbe1f', '#ff8a1f', '#ff4f38', '#d91e5b', '#a3148a', '#6a1fa8', '#35157a'] },
+  { n: 'Ozean', flow: true, hue: ['#e9fa7a', '#a2e635', '#3ccb6c', '#00a58f', '#18c5e8', '#1689e6', '#2a50dc', '#221f8c'] }];
+const order = () => S.info.order || [0, 1, 2, 3, 4, 5, 6, 7], look = () => PALETTE[S.info.palette] || PALETTE[0];
+const hue = h => look().hue[look().flow ? order().indexOf(h) : h];      // in Verläufen gehört die Farbe zum Platz
+const sport = i => { if (!(i % 2)) return hue(SPORT); const at = order().indexOf(SPORT); return look().second || look().hue[at < 7 ? at + 1 : at - 1]; };
+const inkOn = c => { const [r, g, b] = [1, 3, 5].map(i => (parseInt(c.slice(i, i + 2), 16) / 255) ** 2); return .2126 * r + .7152 * g + .0722 * b > .25 ? '#14151f' : '#fbf8f1'; };
+const paint = c => `--c:${c};--t:${inkOn(c)}`;
 const DAY = 86400000, MONTHS = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 const WLONG = ['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
 const WDAY = ['Mo','Di','Mi','Do','Fr','Sa','So'];
@@ -235,18 +276,61 @@ const sure = (title, text, label, act) => open(title, [el('p', {}, text)], [el('
 // Zeile in einer Gruppe: Text, darunter Kleines, rechts was dazugehört
 const line = (title, small, ...end) => el('div', { class: 'line' }, el('span', { class: 'grow' }, title, small && el('small', { class: 'num' }, small)), ...end);
 const tapLine = (title, small, act, end = icon('right')) => el('button', { class: 'line', onclick: act }, el('span', { class: 'grow' }, title, small && el('small', { class: 'num' }, small)), end);
-const addLine = (title, act) => el('button', { class: 'line add', onclick: act }, icon('plus'), title);
+const addLine = (title, act) => el('button', { class: 'line', onclick: act }, icon('plus'), title);
 const group = (...kids) => el('div', { class: 'group' }, ...kids);
+const stripe = (c, ...kids) => el('div', { class: 'stripe', style: paint(c) }, ...kids);
+const pips = (n, of) => el('span', { class: 'pips', role: 'img', 'aria-label': `${n} von ${of}` }, Array.from({ length: Math.max(n, of) }, (_, i) => el('i', { class: i < n && 'on' })));
+
+// Ordnen durch Ziehen. items: { id, name, c }. Mit der Tastatur: Pfeil hoch und runter auf dem Griff.
+// whole: die ganze Zeile ist Griff, sonst lässt sich eine lange Liste nicht mehr scrollen.
+function sorter(items, whole, moved) {
+  const H = 60, box = el('div', { class: 'sorter' + (whole ? ' whole' : '') }), rows = items.map((x, at) => {
+    const grab = el('button', { class: 'grab', id: 'grab' + x.id, 'aria-label': `${x.name} verschieben, Platz ${at + 1} von ${items.length}`, onkeydown: e => {
+      const to = at + { ArrowUp: -1, ArrowDown: 1 }[e.key];
+      if (to >= 0 && to < items.length) { e.preventDefault(); moved(at, to); }
+    } }, icon('sort'));
+    return el('div', { class: 'stripe', style: paint(x.c), onpointerdown: e => { if (e.button === 0 && (whole || e.pointerType === 'mouse' || grab.contains(e.target))) drag(e, at); } }, el('span', { class: 'grow' }, x.name), grab);
+  });
+  const drag = (e, from) => {
+    const row = rows[from], start = e.clientY + scrollY;
+    let y = e.clientY, to = from, run = true;
+    row.setPointerCapture(e.pointerId); row.classList.add('up'); box.classList.add('move');
+    const place = () => {
+      const by = Math.max(-from * H, Math.min((items.length - 1 - from) * H, y + scrollY - start));
+      to = Math.round(from + by / H);
+      row.style.transform = `translateY(${by}px)`;
+      rows.forEach((r, i) => { if (i !== from) r.style.transform = `translateY(${i > from && i <= to ? -H : i < from && i >= to ? H : 0}px)`; });
+    };
+    const roll = () => {                                     // am Rand läuft die Seite mit
+      if (!run) return;
+      const by = y < 70 ? -7 : y > innerHeight - 130 ? 7 : 0;
+      if (by) { scrollBy(0, by); place(); }
+      requestAnimationFrame(roll);
+    };
+    const stop = ok => {
+      run = false; row.onpointermove = row.onpointerup = row.onpointercancel = null;
+      row.classList.remove('up');
+      if (ok && to !== from) { row.style.transform = `translateY(${(to - from) * H}px)`; moved(from, to); }
+      else rows.forEach(r => r.style.transform = '');
+    };
+    row.onpointermove = m => { y = m.clientY; place(); };
+    row.onpointerup = () => stop(true); row.onpointercancel = () => stop(false);
+    requestAnimationFrame(roll);
+  };
+  box.append(...rows);
+  return box;
+}
+const shifted = (list, from, to) => { const l = list.slice(); l.splice(to, 0, ...l.splice(from, 1)); return l; };
 const field = (id, label, input) => { input.id = id; return [el('label', { for: id }, label), input]; };
 const options = (list, value) => list.map(([v, t]) => el('option', { value: v, selected: String(v) === String(value) }, t));
 const decimal = s => { const t = String(s).trim().replace(',', '.'); return /^\d+(\.\d+)?$/.test(t) ? parseFloat(t) : NaN; };
 
 // ------------------------------------------------------------------------------ Tage
-const HABITS = [
-  { n: 'Schlaf', hue: '#5b8cff', mark: 0 }, { n: 'Sport', hue: '#ff5a4f', bit: 12, habit: 1 },
-  { n: 'Frühstück', hue: '#ffc533', mark: 1 }, { n: 'Mittagessen', hue: '#ffc533', mark: 2 }, { n: 'Abendessen', hue: '#ffc533', mark: 3 },
-  { n: 'Hydration', hue: '#3cc9f5', mark: 6 }, { n: 'Lesen', hue: '#b684ff', mark: 4 },
-  { n: 'Meditation', hue: '#ff8ad0', bit: 15, habit: 6 }, { n: 'Verzicht', hue: '#2fd0a5', mark: 5 }];
+const HABITS = [                                             // Spalten der CSV-Datei; mark und bit wie in habit_core.h
+  { n: 'Schlaf', habit: 0, mark: 0 }, { n: 'Sport', bit: 12, habit: 1 },
+  { n: 'Frühstück', habit: 2, mark: 1 }, { n: 'Mittagessen', habit: 2, mark: 2 }, { n: 'Abendessen', habit: 2, mark: 3 },
+  { n: 'Hydration', habit: 3, mark: 6 }, { n: 'Lesen', habit: 5, mark: 4 },
+  { n: 'Meditation', bit: 15, habit: 6 }, { n: 'Verzicht', habit: 7, mark: 5 }];
 const dayOf = d => S.habits.days[d - S.habits.start] || { marks: 0, weight: 0 };
 const mark = (d, k) => d.marks >> (k === 6 ? 13 : 2 * k) & 3;
 const meals = d => [1, 2, 3].filter(k => mark(d, k) === 1).length;
@@ -261,9 +345,9 @@ function calendar() {
   for (let d = first; d < first + length; d++) {
     const x = dayOf(d), weekly = HABITS.filter(h => h.bit && x.marks >> h.bit & 1), full = counts(x);
     cells.push(el('button', { id: 'day-' + d, class: 'day' + (full ? ' full' : ''), disabled: d > today || d < oldest, 'aria-pressed': d === S.day,
-      'aria-label': dmy(d, true) + (full ? ', zählt' : '') + weekly.map(h => ', ' + h.n).join(''), style: `--p:${20 * daily(x)}`, onclick: () => { S.day = S.view = d; draw(); } }, el('b', {}, new Date(d * DAY).getUTCDate()), el('span', {}, weekly.map(h => el('i', { style: '--hue:' + h.hue })))));
+      'aria-label': dmy(d, true) + (full ? ', zählt' : '') + weekly.map(h => ', ' + h.n).join(''), style: `--p:${20 * daily(x)}`, onclick: () => { S.day = S.view = d; draw(); } }, el('b', {}, new Date(d * DAY).getUTCDate()), el('u'), el('span', {}, weekly.map(h => el('i', { style: '--c:' + hue(h.habit) })))));
   }
-  return el('div', { class: 'group week' }, el('div', { class: 'row' },
+  return el('div', { class: 'week' }, el('div', { class: 'row' },
     el('button', { id: 'month', class: 'grow', 'aria-expanded': S.month, 'aria-label': S.month ? 'Nur die Woche zeigen' : 'Ganzen Monat zeigen', onclick: () => { S.month = !S.month; draw(); } }, `${MONTHS[m]} ${y}`, icon('down')),
     el('button', { id: 'back', class: 'round quiet', onclick: () => go(-1), disabled: first <= oldest, 'aria-label': 'Früher' }, icon('left')),
     el('button', { id: 'forth', class: 'round quiet', onclick: () => go(1), disabled: first + length > today, 'aria-label': 'Später' }, icon('right'))), el('div', { class: 'cal' }, cells));
@@ -273,33 +357,41 @@ function drawDays() {
   const i = S.info, d = dayOf(S.day), near = S.day >= now() - 1 && S.day <= now(), t = new Date(S.day * DAY);
   const date = `${WLONG[(S.day + 3) % 7]}, ${t.getUTCDate()}. ${MONTHS[t.getUTCMonth()]}`;
   const local = f => () => { const x = S.habits.days[S.day - S.habits.start]; if (x) f(x); };
-  const toggle = (h, name, v, now, act) => el('button', { id: `h${h.n}${v}`, class: 'round mark' + (v === 2 ? ' no' : ''), 'aria-label': name, 'aria-pressed': now === v, onclick: () => act(now === v ? 0 : v) }, icon(v === 1 ? 'yes' : 'no'));
-  const row = (h, small) => {
-    const now = h.bit ? d.marks >> h.bit & 1 : mark(d, h.mark), at = h.mark === 6 ? 13 : 2 * h.mark;
+  const toggle = (h, name, v, now, act) => el('button', { id: `h${h.n}${v}`, class: 'round mark', 'aria-label': name, 'aria-pressed': now === v, onclick: () => { if (v === 1 && now !== 1) S.flash = { h: h.habit, at: Date.now() }; else S.flash = null; act(now === v ? 0 : v); } }, icon(v === 1 ? 'yes' : 'no'));
+  const state = h => h.bit ? d.marks >> h.bit & 1 : mark(d, h.mark);
+  const row = (h, name, below) => {                          // Symbol und Name kommen von aussen, hier Ja und Nein
+    const now = state(h), at = h.mark === 6 ? 13 : 2 * h.mark;
     const act = h.bit ? v => change('habits', { op: 'weekly', day: S.day, habit: h.habit, value: v }, '', local(x => x.marks = x.marks & ~(1 << h.bit) | v << h.bit))
       : v => change('habits', { op: 'mark', day: S.day, which: h.mark, value: v }, '', local(x => x.marks = x.marks & ~(3 << at) | v << at));
-    return el('div', { class: 'line', style: '--hue:' + h.hue, role: 'group', 'aria-label': h.n }, el('i', { class: 'dot' }), el('span', { class: 'grow' }, h.n, small && el('small', {}, small)), ...(COPY ? [el('span', { class: 'round mark' + (now ? ' on' : '') + (now === 2 ? ' no' : ''), style: now ? '' : 'background:none', role: 'img', 'aria-label': ['Offen', 'Ja', 'Nein', 'Offen'][now] }, now ? icon(now === 1 ? 'yes' : 'no') : '–')]
+    return el('div', { class: 'line', role: 'group', 'aria-label': h.n }, name, el('span', { class: 'grow' + (h.habit === FOOD ? '' : ' name') }, h.n, below), ...(COPY ? [el('span', { class: 'round' + (now ? ' mark on' : ''), style: now ? '' : 'background:none', role: 'img', 'aria-label': ['Offen', 'Ja', 'Nein', 'Offen'][now] }, now ? icon(now === 1 ? 'yes' : 'no') : '')]
       : [!h.bit && toggle(h, 'Nein', 2, now, act), toggle(h, 'Ja', 1, now, act)]));
   };
-  const habit = n => HABITS.find(h => h.n === n), monday = S.day - (S.day + 3) % 7, current = now() - monday < 7;
-  const week = (n, goal) => { const h = habit(n); let c = 0; for (let k = 0; k < 7; k++) c += dayOf(monday + k).marks >> h.bit & 1; return row(h, current ? `${c} von ${goal} diese Woche` : `${c} Mal in dieser Woche`); };
+  const monday = S.day - (S.day + 3) % 7;
+  const week = (h, goal) => { let c = 0; for (let k = 0; k < 7; k++) c += dayOf(monday + k).marks >> h.bit & 1; return pips(c, goal); };
   const weight = el('input', { id: 'weight', class: 'short num', inputmode: 'decimal', enterkeyhint: 'done', autocomplete: 'off', placeholder: '–', 'aria-label': 'Gewicht in kg', value: d.weight ? kg(d.weight) : '',
     onkeydown: e => e.key === 'Enter' && weight.blur(), onchange: () => {
       const v = weight.value.trim() ? decimal(weight.value) : 0;
       if (Number.isNaN(v) || (v && (v < 30 || v >= 250))) { weight.value = d.weight ? kg(d.weight) : ''; return note('Gewicht: 30 bis 249.99 kg'); }
       change('habits', { op: 'weight', day: S.day, value: Math.round(v * 100) }, v ? 'Gewicht gespeichert' : 'Gewicht gelöscht', local(x => x.weight = Math.round(v * 100)));
     } });
+  const habit = h => {                                      // ein Streifen; ein Nein ist grau, wie am Gerät
+    const own = HABITS.filter(x => x.habit === h), head = (...end) => el('div', { class: 'line' }, sign(h), el('span', { class: 'grow name' }, NAME[h]), ...end);
+    const all = own.length && !own[0].bit && own.every(x => state(x) === 2), gone = S.flash?.h === h ? Date.now() - S.flash.at : 999;
+    const e = stripe(all ? (S.info.dark ? '#3a3b47' : '#d3d0cb') : hue(h), ...(h === FOOD ? [head(pips(meals(d), 3)), el('div', { class: 'sub' }, own.map(x => row(x)))]
+      : h === WEIGHT ? [head(...(COPY ? [el('b', { class: 'num' }, d.weight ? kg(d.weight) + ' kg' : '–')] : [weight, el('span', { class: 'unit' }, 'kg')]))]
+      : h === SPORT ? [row(own[0], sign(h), week(own[0], i.sport)), el('div', { class: 'sub' }, S.log.filter(e => e.day === S.day).map(e => entryItem(e, S.train.m[e.slot].name)), !COPY && addLine('Training nachtragen', () => editEntry(null, S.day)))]
+      : [row(own[0], sign(h), own[0].bit && week(own[0], i.meditate))]));
+    if (gone < 350) { e.classList.add('flash'); e.style.setProperty('animation-delay', `-${gone}ms`); }
+    return e;
+  };
+  const sort = S.sort === 'habits', can = !COPY && i.order;
   return [
-    el('div', { class: 'top' }, el('div', {}, el('h1', {}, near ? when(S.day) : dmy(S.day)), el('p', {}, date + (t.getUTCFullYear() === new Date(i.today * DAY).getUTCFullYear() ? '' : ` ${t.getUTCFullYear()}`))),
-      S.day !== i.today && el('button', { onclick: () => { S.day = S.view = i.today; draw(); } }, i.today === now() ? 'Heute' : 'Neuster Tag')),
-    el('div', { class: 'group streak num' }, el('b', {}, i.streak), el('span', {}, el('b', {}, i.streak === 1 ? 'Serientag' : 'Serientage'), `, Rekord ${i.best}, Joker ${i.jokers}`),
-      el('div', { class: 'row' }, el('span', { style: 'flex:none' }, `Level ${i.level}`), el('div', { class: 'bar grow', role: 'img', 'aria-label': `${i.into} von 300 Punkten` }, el('i', { style: `width:${i.into / 3}%` })))),
-    calendar(),
-    el('h2', {}, 'Täglich'), group(...['Schlaf', 'Hydration', 'Lesen', 'Verzicht'].map(n => row(habit(n)))),
-    el('h2', {}, 'Mahlzeiten'), group(...['Frühstück', 'Mittagessen', 'Abendessen'].map(n => row(habit(n)))),
-    el('h2', {}, 'Wöchentlich'), group(week('Sport', i.sport), week('Meditation', i.meditate)),
-    el('h2', {}, 'Körper und Training'), group(COPY ? line('Gewicht', '', el('b', { class: 'num', style: 'padding-right:8px' }, d.weight ? kg(d.weight) + ' kg' : '–')) : line('Gewicht', '', weight, el('span', { class: 'unit' }, 'kg')),
-      ...S.log.filter(e => e.day === S.day).map(e => entryItem(e, S.train.m[e.slot].name)), !COPY && addLine('Training nachtragen', () => editEntry(null, S.day)))];
+    !sort && el('div', { class: 'streak num' }, el('b', {}, i.streak), el('span', {}, i.streak === 1 ? 'Tag' : 'Tage', el('br'), 'in Folge'), el('span', {}, el('span', { class: 'jokers', role: 'img', 'aria-label': `Joker: ${i.jokers}` }, Array.from({ length: i.jokers }, () => el('i'))), `Level ${i.level}`)),
+    !sort && calendar(),
+    el('div', { class: 'top' }, el('div', {}, el('h1', {}, sort ? 'Reihenfolge' : near ? when(S.day) : dmy(S.day)), !sort && S.day >= i.today - 1 && el('p', {}, date + (t.getUTCFullYear() === new Date(i.today * DAY).getUTCFullYear() ? '' : ` ${t.getUTCFullYear()}`))),
+      el('div', { class: 'row' }, !sort && S.day !== i.today && el('button', { onclick: () => { S.day = S.view = i.today; draw(); } }, i.today === now() ? 'Heute' : 'Neuster Tag'),
+        can && S.day === i.today && el('button', { id: 'sort-habits', class: sort && 'go', onclick: () => { S.sort = sort ? '' : 'habits'; draw(); } }, sort ? 'Fertig' : 'Ordnen'))),
+    ...(sort ? [sorter(order().map(h => ({ id: 'h' + h, name: NAME[h], c: hue(h) })), true, (from, to) => { const next = shifted(order(), from, to); change('order', { op: 'order', value: next.join() }, '', () => { S.info.order = next; }); })] : order().map(habit))];
 }
 
 // ------------------------------------------------------------------------------ Verlauf
@@ -313,7 +405,7 @@ const effort = e => {
 };
 const entryItem = (e, title) => COPY ? line(title, effort(e)) : tapLine(title, effort(e), () => editEntry(e));
 
-function chart(points, unit) {                               // eine Reihe: Tag und Wert
+function chart(points, unit, body = hue(unit === 'kg' && S.curve === 'weight' ? WEIGHT : SPORT)) {                               // eine Reihe: Tag und Wert
   const svg = el('svg:svg', { class: 'chart', role: 'img', 'aria-label': `Kurve mit ${points.length} Einträgen, die Werte stehen in der Liste darunter` }), tip = el('p', { id: 'tip', class: 'num' });
   const show = p => tip.textContent = `${dmy(p[0], true)}: ${p[1]} ${unit}`;
   const paint = () => {
@@ -328,9 +420,9 @@ function chart(points, unit) {                               // eine Reihe: Tag 
     for (let v = lo; v <= hi + step / 9; v += step) kids.push(el('svg:line', { x1: L, x2: w - R, y1: y(v), y2: y(v), stroke: 'var(--line)' }), el('svg:text', { x: L - 8, y: y(v) + 4, 'text-anchor': 'end' }, String(+v.toFixed(2))));
     kids.push(el('svg:text', { x: L, y: h - 6 }, dmy(a, true).slice(3)));
     if (b > a) kids.push(el('svg:text', { x: w - R, y: h - 6, 'text-anchor': 'end' }, dmy(b, true).slice(3)));
-    kids.push(el('svg:path', { d: points.map((p, i) => `${i ? 'L' : 'M'}${x(p[0]).toFixed(1)} ${y(p[1]).toFixed(1)}`).join(''), fill: 'none', stroke: 'var(--go)', 'stroke-width': 2, 'stroke-linejoin': 'round' }));
-    if (points.length <= 15) for (const p of points) kids.push(el('svg:circle', { cx: x(p[0]), cy: y(p[1]), r: 4, fill: 'var(--go)', stroke: 'var(--panel)', 'stroke-width': 2 }));
-    const line = el('svg:line', { y1: T, y2: h - B, stroke: 'var(--dim)' }), dot = el('svg:circle', { r: 6, fill: 'var(--ink)', stroke: 'var(--panel)', 'stroke-width': 2 });
+    kids.push(el('svg:path', { d: points.map((p, i) => `${i ? 'L' : 'M'}${x(p[0]).toFixed(1)} ${y(p[1]).toFixed(1)}`).join(''), fill: 'none', stroke: 'var(--ink)', 'stroke-width': 3.5, 'stroke-linejoin': 'round' }));
+    if (points.length <= 15) for (const p of points) kids.push(el('svg:circle', { cx: x(p[0]), cy: y(p[1]), r: 5, fill: 'var(--ink)', stroke: 'var(--bg)', 'stroke-width': 2 }));
+    const line = el('svg:line', { y1: T, y2: h - B, stroke: 'var(--dim)' }), dot = el('svg:circle', { r: 8, fill: body, stroke: 'var(--ink)', 'stroke-width': 3.5 });
     const at = p => { for (const k of ['x1', 'x2']) line.setAttribute(k, x(p[0])); dot.setAttribute('cx', x(p[0])); dot.setAttribute('cy', y(p[1])); show(p); };
     at(points.at(-1));
     svg.replaceChildren(...kids, line, dot);
@@ -350,18 +442,18 @@ function drawHistory() {
   const entries = body ? [] : S.log.filter(e => e.slot === m.slot && e.day >= from);
   const points = body ? S.habits.days.map((d, i) => [S.habits.start + i, d.weight / 100]).filter(p => p[1] && p[0] >= from)
     : entries.map(e => [e.day, timed(m) ? e.value : top(e) / 100]).filter(p => p[1]);
-  const pick = el('select', { id: 'curve', 'aria-label': 'Verlauf von', style: 'background-color:var(--panel);font-weight:600', onchange: e => { S.curve = e.target.value; S.all = false; draw(); } }, options([['weight', 'Körpergewicht'], ...used.map(m => [m.slot, label(m)])], S.curve));
-  const out = [el('div', { class: 'top' }, el('h1', {}, 'Verlauf')), pick,
-    el('div', { class: 'seg', style: 'margin:12px 0' }, [[90, '3 Monate'], [365, '1 Jahr'], [0, 'Alles']].map(([v, n]) => el('button', { id: 'span' + v, 'aria-pressed': v === S.span, onclick: () => { S.span = v; draw(); } }, n)))];
+  const pick = el('select', { id: 'curve', 'aria-label': 'Verlauf von', onchange: e => { S.curve = e.target.value; S.all = false; draw(); } }, options([['weight', 'Körpergewicht'], ...used.map(m => [m.slot, label(m)])], S.curve));
+  const out = [el('div', { class: 'top' }, el('h1', {}, 'Verlauf')), el('div', { class: 'pick stripe', style: paint(hue(body ? WEIGHT : SPORT)) }, pick, icon('down')),
+    el('div', { class: 'seg' }, [[90, '3 Monate'], [365, '1 Jahr'], [0, 'Alles']].map(([v, n]) => el('button', { id: 'span' + v, 'aria-pressed': v === S.span, onclick: () => { S.span = v; draw(); } }, n)))];
   const unit = m && timed(m) ? 'min' : 'kg';
   if (points.length) {
     const diff = +(points.at(-1)[1] - points[0][1]).toFixed(2), most = Math.max(...points.map(p => p[1])), n = v => String(v).replace('-', '−');
-    out.push(group(el('div', { class: 'stats num' }, [[points.at(-1)[1], 'Zuletzt'], [most, body ? 'Höchstes' : timed(m) ? 'Längstes' : 'Bestwert'], [(diff > 0 ? '+' : '') + n(diff), 'Veränderung']].map(([v, t]) => el('div', {}, el('b', {}, v, el('small', {}, ' ' + unit)), t))), ...chart(points, unit)));
-  } else out.push(group(el('p', { style: 'padding:20px 16px;margin:0' }, 'In dieser Zeit gibt es keine Einträge.')));
+    out.push(el('div', { class: 'stats num' }, [[points.at(-1)[1], 'Zuletzt'], [most, body ? 'Höchstes' : timed(m) ? 'Längstes' : 'Bestwert'], [(diff > 0 ? '+' : '') + n(diff), 'Veränderung']].map(([v, t]) => el('div', {}, el('b', {}, v, el('small', {}, ' ' + unit)), t))), ...chart(points, unit));
+  } else out.push(el('p', { style: 'margin:24px var(--side) 0' }, 'Keine Einträge'));
   const rows = (body ? points : entries).slice().reverse(), some = S.all ? rows.slice(0, 200) : rows.slice(0, 6);
   if (rows.length || !body) out.push(el('h2', {}, 'Einträge'), group(
     ...some.map(x => body ? tapLine(when(x[0]), '', () => { S.day = S.view = x[0]; S.tab = 'days'; draw(); scrollTo(0, 0); }, el('b', { class: 'num' }, `${x[1]} kg`)) : entryItem(x, when(x.day))),
-    rows.length > some.length && !S.all && el('button', { class: 'line', style: 'color:var(--go);font-weight:600', onclick: () => { S.all = true; draw(); } }, 'Alle anzeigen'),
+    rows.length > some.length && !S.all && el('button', { class: 'line', onclick: () => { S.all = true; draw(); } }, 'Alle anzeigen'),
     !body && !COPY && addLine('Training nachtragen', () => editEntry(null, S.info.today, m.slot))));
   return out;
 }
@@ -423,10 +515,17 @@ const NAME_HINT = 'Höchstens 20 Zeichen, Umlaute zählen doppelt.';
 function drawProgram() {
   const t = S.train, r = t.r[S.routine];
   const list = (key, slots, routine, add) => {
-    const sort = S.sort === key && slots.length > 1, move = (s, by) => change('train', { op: 'move', slot: s, by, ...(routine === null ? {} : { routine }) });
-    return [el('div', { class: 'head' }, el('h2', {}, routine === null ? 'Ausdauer' : r.name), routine !== null && !sort && !COPY && el('button', { onclick: () => editRoutine(routine) }, 'Bearbeiten'), slots.length > 1 && !COPY && el('button', { id: 'sort-' + key, 'aria-pressed': sort, onclick: () => { S.sort = sort ? '' : key; draw(); } }, sort ? 'Fertig' : 'Sortieren')),
-      group(!slots.length && el('p', { style: 'padding:18px 16px;margin:0' }, 'Noch keine Übungen.'), ...slots.map((s, i) => { const m = t.m[s]; return sort ? line(m.name, '', el('button', { id: 'up' + s, class: 'round', disabled: !i, onclick: () => move(s, -1), 'aria-label': `${m.name} nach oben` }, icon('up')), el('button', { id: 'down' + s, class: 'round', disabled: i === slots.length - 1, onclick: () => move(s, 1), 'aria-label': `${m.name} nach unten` }, icon('down')))
-        : COPY ? line(m.name, planText(m)) : tapLine(m.name, planText(m), () => editMachine(m, routine)); }), !sort && !COPY && add)];
+    const sort = S.sort === key && slots.length > 1;
+    const moved = (from, to) => {
+      const slot = slots[from], next = shifted(slots, from, to), by = Math.sign(to - from);
+      for (let k = Math.abs(to - from); k > 0; k--) change('train', { op: 'move', slot, by, ...(routine === null ? {} : { routine }) }, '', k === Math.abs(to - from) ? () => {
+        if (routine === null) { let n = 0; t.order = t.order.map(s => slots.includes(s) ? next[n++] : s); } else r.slots = next;
+      } : undefined);
+    };
+    return [el('div', { class: 'head' }, el('h2', {}, routine === null ? 'Ausdauer' : r.name), routine !== null && !sort && !COPY && el('button', { onclick: () => editRoutine(routine) }, 'Bearbeiten'), slots.length > 1 && !COPY && el('button', { id: 'sort-' + key, onclick: () => { S.sort = sort ? '' : key; draw(); } }, sort ? 'Fertig' : 'Ordnen')),
+      ...(sort ? [sorter(slots.map((s, i) => ({ id: s, name: t.m[s].name, c: sport(i) })), false, moved)]
+        : [...slots.map((s, i) => { const m = t.m[s]; return stripe(sport(i), COPY ? line(m.name, planText(m)) : tapLine(m.name, planText(m), () => editMachine(m, routine))); }),
+          !slots.length && el('p', { style: 'margin:0 var(--side) 8px' }, 'Noch keine Übungen'), !COPY && add])];
   };
   return [el('div', { class: 'top' }, el('h1', {}, 'Programm')),
     el('div', { class: 'chips', role: 'group', 'aria-label': 'Routinen' }, t.r.map((x, i) => el('button', { id: 'routine' + i, 'aria-pressed': i === S.routine, onclick: () => { S.routine = i; S.sort = ''; draw(); } }, x.name)), !COPY && el('button', { onclick: () => editRoutine(null) }, '+ Neue Routine')),
@@ -516,17 +615,17 @@ function addMachine(routine) {
 function drawMore() {
   const i = S.info, t = S.train;
   if (COPY) {
-    const value = (n, small, v) => line(n, small, el('span', { class: 'num dim', style: 'padding-right:8px' }, v)), secs = v => v ? v + ' Sek.' : 'aus';
+    const value = (n, small, v) => line(n, small, el('span', { class: 'num dim' }, v)), secs = v => v ? v + ' Sek.' : 'aus';
     return [el('div', { class: 'top' }, el('h1', {}, 'Mehr')),
-      installer && el('button', { class: 'go wide', onclick: async () => { const p = installer; installer = null; await p.prompt(); draw(); } }, 'App installieren'),
+      installer && el('div', { style: 'padding:0 var(--side)' }, el('button', { class: 'go wide', onclick: async () => { const p = installer; installer = null; await p.prompt(); draw(); } }, 'App installieren')),
       el('h2', {}, 'Kopie auf diesem Handy'), group(value('Letzter Abgleich', '', stamp(copy.at)), tapLine('So gleichst du ab', '', howTo), tapLine('Backup-Datei öffnen', 'Falls der Abgleich nicht klappt', pickFile), tapLine('Habits als CSV', 'Für Excel oder Numbers', exportHabits),
         tapLine('Kopie löschen', 'Nur auf diesem Handy, nicht auf dem Gerät', () => sure('Kopie löschen?', 'Die Daten auf dem Gerät bleiben. Du kannst jederzeit neu abgleichen.', 'Löschen', async () => { await COPY.clear(); start(); }))),
       el('h2', {}, 'Wochenziele'), group(value('Sport', '', i.sport + ' Tage'), value('Meditation', '', i.meditate + ' Tage')),
       el('h2', {}, 'Pausen beim Training'), group(value('Nach dem Satz', '', secs(t.pause[0])), value('Nach der Übung', '', secs(t.pause[1])))];
   }
   const goal = (n, habit, value) => {
-    const step = (by, name) => el('button', { id: `goal${habit}${name}`, class: 'round', disabled: value + by < 1 || value + by > 7, 'aria-label': `${n}: ${name}`, onclick: () => change('habits', { op: 'goal', habit, value: value + by }, 'Gilt ab dieser Woche', () => { S.info[habit === 1 ? 'sport' : 'meditate'] = value + by; }) }, icon(by > 0 ? 'plus' : 'minus'));
-    return line(n, 'Tage pro Woche', step(-1, 'weniger'), el('b', { class: 'num', style: 'width:20px;text-align:center', role: 'status', 'aria-label': `${n}: ${value}` }, value), step(1, 'mehr'));
+    const step = (by, name) => el('button', { id: `goal${habit}${name}`, class: 'round', disabled: value + by < 1 || value + by > 7, 'aria-label': `${n}: ${name}`, onclick: () => change('habits', { op: 'goal', habit, value: value + by }, 'Gilt ab dieser Woche', () => { S.info[habit === SPORT ? 'sport' : 'meditate'] = value + by; }) }, icon(by > 0 ? 'plus' : 'minus'));
+    return stripe(hue(habit), line(n, 'pro Woche', step(-1, 'weniger'), el('b', { class: 'num', style: 'width:28px;text-align:center;font-size:28px', role: 'status', 'aria-label': `${n}: ${value}` }, value), step(1, 'mehr')));
   };
   const pause = (n, which) => {
     const input = el('input', { id: 'pause' + which, class: 'short num', inputmode: 'numeric', enterkeyhint: 'done', autocomplete: 'off', maxlength: 3, 'aria-label': `${n}, Sekunden`, value: t.pause[which],
@@ -538,16 +637,18 @@ function drawMore() {
     return line(n, t.pause[which] ? '' : 'ausgeschaltet', input, el('span', { class: 'unit' }, 'Sek.'));
   };
   const file = el('input', { type: 'file', hidden: true, id: 'file', 'aria-label': 'Backup-Datei', onchange: e => { const f = e.target.files[0]; e.target.value = ''; if (f) restore(f); } });
+  const wear = (palette, dark) => change('look', { op: 'look', palette, dark: +dark }, '', () => { i.palette = palette; i.dark = dark; });
   return [el('div', { class: 'top' }, el('h1', {}, 'Mehr')),
-    el('h2', {}, 'Wochenziele'), group(goal('Sport', 1, i.sport), goal('Meditation', 6, i.meditate)),
+    ...(i.order ? [el('div', { class: 'looks', role: 'group', 'aria-label': 'Farben' }, PALETTE.map((p, k) => el('button', { id: 'look' + k, 'aria-pressed': k === i.palette, onclick: () => wear(k, i.dark) }, el('span', {}, (p.flow ? p.hue : order().map(h => p.hue[h])).map(c => el('i', { style: 'background:' + c }))), p.n))),
+      el('div', { class: 'seg', role: 'group', 'aria-label': 'Helligkeit' }, [[false, 'Hell'], [true, 'Dunkel']].map(([v, n]) => el('button', { id: 'dark' + +v, 'aria-pressed': v === i.dark, onclick: () => wear(i.palette, v) }, n)))] : []),
+    el('h2', {}, 'Wochenziele'), goal('Sport', SPORT, i.sport), goal('Meditation', MEDITATE, i.meditate),
     el('h2', {}, 'Pausen beim Training'), group(pause('Nach dem Satz', 0), pause('Nach der Übung', 1),
       line('Ton am Ende', '', el('button', { id: 'tone', class: 'switch', role: 'switch', 'aria-checked': t.tone, 'aria-label': 'Ton am Ende der Pause', onclick: () => { const on = !t.tone; change('train', { op: 'tone', value: +on }, '', () => { t.tone = on; }); } }))),
-    el('p', { style: 'margin:8px 16px;font-size:14px' }, '5 bis 300 Sekunden. 0: keine Pause.'),
     el('h2', {}, 'Daten'), group(host ? line('Kopie auf diesem Handy', 'Aktualisiert sich von selbst') : tapLine('Aufs Handy übernehmen', 'Zum Anschauen ohne Gerät', handOver), tapLine('Backup sichern', 'Alle Tage, Ziele und Trainings', backup), tapLine('Backup zurückspielen', 'Ersetzt alles auf dem Gerät', () => file.click()), tapLine('Habits als CSV', 'Für Excel oder Numbers', exportHabits)), file,
-    el('h2', {}, 'Gerät'), group(line('Akku', '', el('span', { class: 'num dim', style: 'padding-right:8px' }, i.battery < 0 ? 'unbekannt' : i.battery + '%')), line('Speicher', '', el('span', { class: i.storage ? 'dim' : 'bad', style: 'padding-right:8px' }, i.storage ? 'in Ordnung' : 'Fehler'))),
-    el('button', { class: 'wide', style: 'margin-top:28px;background:var(--panel)', onclick: async () => { try { await queue; await api('change', 'op=close'); finished(); } catch (e) { fail(e); } } }, 'Web-App beenden')];
+    el('h2', {}, 'Gerät'), group(line('Akku', '', el('span', { class: 'num dim' }, i.battery < 0 ? 'unbekannt' : i.battery + '%')), line('Speicher', '', el('span', { class: i.storage ? 'dim' : 'bad' }, i.storage ? 'in Ordnung' : 'Fehler'))),
+    el('div', { style: 'padding:32px var(--side) 0' }, el('button', { class: 'wide', onclick: async () => { try { await queue; await api('change', 'op=close'); finished(); } catch (e) { fail(e); } } }, 'Web-App beenden'))];
 }
-const finished = () => { $('nav').hidden = true; app.replaceChildren(el('h1', {}, 'Web-App beendet'), el('p', {}, host ? 'Alles ist auf dem Gerät gespeichert, die Kopie auf diesem Handy ist aktuell.' : 'Alles ist auf dem Gerät gespeichert. Du kannst diese Seite schliessen.'), host && el('button', { class: 'go wide', style: 'margin-top:20px', onclick: leave }, 'Kopie anschauen') || ''); };
+const finished = () => { $('nav').hidden = true; plain(el('h1', {}, 'Web-App beendet'), el('p', {}, host ? 'Alles ist auf dem Gerät gespeichert, die Kopie auf diesem Handy ist aktuell.' : 'Alles ist auf dem Gerät gespeichert. Du kannst diese Seite schliessen.'), host && el('button', { class: 'go wide', style: 'margin-top:20px', onclick: leave }, 'Kopie anschauen') || ''); };
 
 // Backup: «HABITBK2», Länge und Bytes der Kennzahlen (JSON von «info»), Länge und Bytes der Habits, Länge und Bytes des Programms, dann alle Protokollblöcke
 const MAGIC = new TextEncoder().encode('HABITBK2');
@@ -616,12 +717,14 @@ async function restore(f) {
   try { x = unpack(await f.arrayBuffer()); } catch (e) { return note(e.message); }
   sure('Backup zurückspielen?', `Inhalt: ${x.text}. Alles, was jetzt auf dem Gerät ist, wird ersetzt. Sichere es vorher, falls du es noch brauchst.`, 'Ersetzen', async () => {
     await queue;
-    app.replaceChildren(el('h1', {}, 'Spiele zurück ...'), el('p', {}, 'Lass diese Seite offen und das Gerät an.'));
+    plain(el('h1', {}, 'Spiele zurück ...'), el('p', {}, 'Lass diese Seite offen und das Gerät an.'));
     $('nav').hidden = true;
     try {
       await api('restore/check', x.habits); await api('restore/train', x.train);
       for (const [n, data] of x.log) await api('restore/log?n=' + n, data);
       await api('restore/habits', x.habits);
+      const old = JSON.parse(new TextDecoder().decode(x.info));
+      if (S.info.order && old.order) { await api('change', `op=order&value=${old.order.join()}`); await api('change', `op=look&palette=${old.palette}&dark=${+old.dark}`); }
       await loadAll(); note('Backup ist zurückgespielt');
     } catch (e) { try { await loadAll(); } catch {} fail(e); }
   });
@@ -648,7 +751,7 @@ async function openCopy() {
   }
   S.tab = 'days';
   $('nav').hidden = true;
-  app.replaceChildren(el('h1', {}, 'Noch keine Daten'), el('p', { style: 'margin:8px 0 20px' }, 'Hier siehst du deine Habits und Trainings auch ohne Gerät und ohne Internet. Hol sie einmal vom Gerät:'), group(el('div', { style: 'padding:4px 16px' }, steps())),
+  plain(el('h1', {}, 'Noch keine Daten'), el('p', { style: 'margin:8px 0 20px' }, 'Hier siehst du deine Habits und Trainings auch ohne Gerät und ohne Internet. Hol sie einmal vom Gerät:'), steps(),
     el('div', { class: 'acts' }, el('button', { class: 'quiet', onclick: pickFile }, 'Backup-Datei öffnen'), installer ? el('button', { class: 'go', onclick: async () => { const p = installer; installer = null; await p.prompt(); openCopy(); } }, 'App installieren') : ''));
 }
 if (STORE) {
@@ -665,11 +768,19 @@ if (STORE) {
 
 // ------------------------------------------------------------------------------ Rahmen
 const TABS = { days: ['Tage', drawDays], history: ['Verlauf', drawHistory], program: ['Programm', drawProgram], more: ['Mehr', drawMore] };
+function dress() {
+  const root = document.documentElement, i = S.info;
+  root.toggleAttribute('data-dark', !!i.dark);
+  root.style.setProperty('--go', look().hue[[7, 3, 2][PALETTE.indexOf(look())]]);
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', i.dark ? '#10111c' : '#fbf8f1');
+}
+const plain = (...kids) => { app.className = 'plain'; app.replaceChildren(...kids); };       // Seiten ohne Streifen
 function draw() {
+  dress(); app.className = '';
   const at = scrollY, chips = app.querySelector('.chips')?.scrollLeft || 0, focus = document.activeElement?.id;
   $('nav').hidden = false;
   $('nav').firstElementChild.replaceChildren(...Object.entries(TABS).map(([k, [n]]) => el('button', { id: 'tab-' + k, 'aria-current': k === S.tab && 'page', onclick: () => { S.tab = k; S.sort = ''; S.all = false; draw(); scrollTo(0, 0); } }, icon(k), n)));
-  app.replaceChildren(...[STORE && el('p', { id: 'copy', style: 'margin:0 0 12px;font-size:14px' }, COPY ? `Kopie vom ${stamp(copy.at)}` : 'Mit dem Gerät verbunden'), ...TABS[S.tab][1]()].filter(Boolean));
+  app.replaceChildren(...[STORE && el('p', { id: 'copy', style: 'margin:-8px var(--side) 14px;font-size:14px' }, COPY ? `Kopie vom ${stamp(copy.at)}` : 'Mit dem Gerät verbunden'), ...TABS[S.tab][1]()].filter(Boolean));
   if (chips) app.querySelector('.chips')?.scrollTo(chips, 0);
   if (focus && !dlg.open && focus !== 'weight') $(focus)?.focus({ preventScroll: true });
   scrollTo(0, at);
@@ -687,10 +798,10 @@ app.addEventListener('focusout', () => setTimeout(() => { if (due) refresh(); })
 function askCode(wrong) {
   $('nav').hidden = true; if (dlg.open) dlg.close();
   const input = el('input', { maxlength: 6, autocapitalize: 'none', autocomplete: 'off', autocorrect: 'off', spellcheck: 'false' });
-  app.replaceChildren(el('h1', {}, 'Code vom Gerät'), el('p', {}, wrong ? 'Der Code stimmt nicht mehr. Er ist jedes Mal neu.' : 'Er steht unter dem QR-Code.'),
+  plain(el('h1', {}, 'Code vom Gerät'), el('p', {}, wrong ? 'Der Code stimmt nicht mehr. Er ist jedes Mal neu.' : 'Er steht unter dem QR-Code.'),
     el('form', { onsubmit: e => { e.preventDefault(); code = input.value.trim().toLowerCase(); remember(); start(); } }, ...field('code', 'Sechs Zeichen', input), el('button', { class: 'go wide', style: 'margin-top:14px' }, 'Öffnen')), host && el('button', { class: 'wide', style: 'margin-top:10px', onclick: leave }, 'Kopie anschauen') || '');
 }
-const stuck = (title, text) => app.replaceChildren(el('div', { role: 'status' }, el('h1', {}, title), el('p', { style: 'margin:8px 0 24px' }, text)), el('button', { class: 'go wide', onclick: () => location.reload() }, 'Nochmals versuchen'),
+const stuck = (title, text) => plain(el('div', { role: 'status' }, el('h1', {}, title), el('p', { style: 'margin:8px 0 24px' }, text)), el('button', { class: 'go wide', onclick: () => location.reload() }, 'Nochmals versuchen'),
   el('button', { class: 'wide', style: 'margin-top:10px', onclick: () => { location.href = `http://${host}/#${code}`; } }, 'Seite des Geräts öffnen'), el('button', { class: 'wide', style: 'margin-top:10px', onclick: leave }, 'Kopie anschauen'));
 async function loadAll() {
   await loadInfo(); await loadHabits(); await loadTrain(); await loadLog(0);
@@ -701,13 +812,13 @@ async function loadAll() {
 async function start() {
   if (COPY) return openCopy();
   if (!code && !window.habitDevice) return askCode(false);
-  app.replaceChildren(el('p', {}, 'Lade Daten vom Gerät ...'));
+  plain(el('p', {}, 'Lade Daten vom Gerät ...'));
   // Auf ein Gerät in einem anderen Netz wartet der Browser sehr lange: darum früh Auswege zeigen
   const late = host && setTimeout(() => stuck('Verbinde ...', 'Fragt das Handy nach dem lokalen Netzwerk, dann erlaube es. Es muss im selben WLAN sein wie das Gerät.'), 3000);
   try { await loadAll(); } catch (e) {
     if (e instanceof Refused) return askCode(true);
     if (host) return stuck('Keine Verbindung', 'Ist das Handy im selben WLAN und die Web-App am Gerät noch offen? Der Browser braucht die Erlaubnis für das lokale Netzwerk.');
-    app.replaceChildren(el('h1', {}, 'Keine Verbindung'), el('p', {}, e.message), el('button', { class: 'go wide', onclick: start }, 'Nochmals versuchen'));
+    plain(el('h1', {}, 'Keine Verbindung'), el('p', {}, e.message), el('button', { class: 'go wide', onclick: start }, 'Nochmals versuchen'));
   } finally { clearTimeout(late); }
 }
 start();
