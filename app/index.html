@@ -142,7 +142,7 @@ const PALETTE = [
   { n: 'Pop', hue: ['#3f6bff', '#ff4b33', '#ffbc00', '#12b5f5', '#ff8a1f', '#9a58ff', '#ff5cb4', '#00c78a'], second: '#ff9a6b' },
   { n: 'Abendrot', flow: true, hue: ['#ffe873', '#ffbe1f', '#ff8a1f', '#ff4f38', '#d91e5b', '#a3148a', '#7a2bc4', '#4a35c9'] },
   { n: 'Ozean', flow: true, hue: ['#e9fa7a', '#a2e635', '#3ccb6c', '#00a58f', '#18c5e8', '#1689e6', '#3460ee', '#4038c8'] }];
-const order = () => S.info.order || [0, 1, 2, 3, 4, 5, 6, 7], look = () => PALETTE[S.info.palette] || PALETTE[0];
+const order = () => S.info.order || [0, 1, 2, 3, 4, 5, 6, 7], look = () => PALETTE[S.info.palette] || PALETTE[2];
 const hue = h => look().hue[look().flow ? order().indexOf(h) : h];      // in Verläufen gehört die Farbe zum Platz
 const sport = i => { if (!(i % 2)) return hue(SPORT); const at = order().indexOf(SPORT); return look().second || look().hue[at < 7 ? at + 1 : at - 1]; };
 const inkOn = c => { const [r, g, b] = [1, 3, 5].map(i => (parseInt(c.slice(i, i + 2), 16) / 255) ** 2); return .2126 * r + .7152 * g + .0722 * b > .25 ? '#14151f' : '#fbf8f1'; };
