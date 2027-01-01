@@ -5,7 +5,7 @@
 <title>Habit-Tracker</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0b0b14">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src http:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <style>
@@ -116,16 +116,27 @@ let noteTimer;
 const note = text => { $('note').textContent = text; $('note').hidden = false; clearTimeout(noteTimer); noteTimer = setTimeout(() => $('note').hidden = true, 3500); };
 
 // ------------------------------------------------------------------------------ Gerät
-// Die App fürs Handy (app/) ist dieselbe Seite mit einer Kopie der Daten statt dem Gerät: nur zum Anschauen.
-const COPY = window.habitCopy, APP = 'https://crnlone-hub.github.io/habit-passport-app/';
-let copy = null, code = COPY ? '' : location.hash.slice(1);
+// Die App fürs Handy (app/) ist dieselbe Seite. Ohne Gerät zeigt sie eine Kopie der Daten, nur zum Anschauen. Der
+// QR-Code am Gerät öffnet sie mit Adresse und Code («#192.168.1.20-abc234»): dann arbeitet sie direkt mit dem Gerät und
+// sichert nach jedem Laden und jeder Änderung eine neue Kopie.
+const STORE = window.habitCopy, APP = 'https://crnlone-hub.github.io/habit-passport-app/';
+let COPY = STORE, copy = null, host = '', code = location.hash.slice(1);
+const remember = () => { try { sessionStorage.setItem('code', host ? host + '-' + code : code); } catch {} };
 try { if (code) sessionStorage.setItem('code', code); else code = sessionStorage.getItem('code') || ''; } catch {}
+if (STORE) {
+  // Nur Adressen im eigenen Netz
+  const m = /^((?:10(?:\.\d{1,3}){3}|192\.168(?:\.\d{1,3}){2}|172\.(?:1[6-9]|2\d|3[01])(?:\.\d{1,3}){2})(?::\d{1,5})?)-([a-z0-9]{6})$/.exec(code);
+  [host, code] = m ? [m[1], m[2]] : ['', ''];
+  if (host) COPY = null;
+  addEventListener('hashchange', () => location.reload());
+}
+const leave = () => { try { sessionStorage.removeItem('code'); } catch {} location.reload(); };      // zurück zur Kopie
 if (location.hash) history.replaceState(null, '', location.pathname);
 
 class Refused extends Error {}
-const request = window.habitDevice || (async (path, body) => {
+const request = window.habitDevice || (async (path, body, signal) => {
   let r;
-  try { r = await fetch('/api/' + path, { method: body === undefined ? 'GET' : 'POST', body, headers: { 'X-Code': code } }); }
+  try { r = await fetch((host && 'http://' + host) + '/api/' + path, { method: body === undefined ? 'GET' : 'POST', body, headers: { 'X-Code': code }, signal }); }
   catch { throw new Error('Das Gerät antwortet nicht. Ist die Web-App dort noch offen?'); }
   return { status: r.status, data: await r.arrayBuffer() };
 });
@@ -181,6 +192,10 @@ async function loadLog(from) {
   S.log.sort((a, b) => a.day - b.day);
 }
 const loadInfo = async () => { S.info = JSON.parse(new TextDecoder().decode(await api('info'))); };
+async function keep() {
+  if (!host) return;
+  try { copy = { at: Date.now(), file: await pack().arrayBuffer() }; await STORE.save(copy); } catch { note('Die Kopie auf dem Handy liess sich nicht sichern'); }
+}
 
 // Änderungen gehen der Reihe nach ans Gerät. Neu gelesen wird erst nach der letzten, damit schnelles Tippen
 // nicht flackert; bis dahin zeigt die Seite schon, was local() eingetragen hat.
@@ -200,6 +215,7 @@ const change = (what, fields, done, local) => {
       if (stale.has('log')) await loadLog(Math.max(0, segRange(S.train.count)[1] - 1));
       await loadInfo();
       stale.clear();
+      await keep();
       if (ok && message) note(message);
       message = '';
       if (!waiting) refresh();
@@ -527,11 +543,11 @@ function drawMore() {
     el('h2', {}, 'Pausen beim Training'), group(pause('Nach dem Satz', 0), pause('Nach der Übung', 1),
       line('Ton am Ende', '', el('button', { id: 'tone', class: 'switch', role: 'switch', 'aria-checked': t.tone, 'aria-label': 'Ton am Ende der Pause', onclick: () => { const on = !t.tone; change('train', { op: 'tone', value: +on }, '', () => { t.tone = on; }); } }))),
     el('p', { style: 'margin:8px 16px;font-size:14px' }, '5 bis 300 Sekunden. 0: keine Pause.'),
-    el('h2', {}, 'Daten'), group(tapLine('Aufs Handy übernehmen', 'Zum Anschauen ohne Gerät', handOver), tapLine('Backup sichern', 'Alle Tage, Ziele und Trainings', backup), tapLine('Backup zurückspielen', 'Ersetzt alles auf dem Gerät', () => file.click()), tapLine('Habits als CSV', 'Für Excel oder Numbers', exportHabits)), file,
+    el('h2', {}, 'Daten'), group(host ? line('Kopie auf diesem Handy', 'Aktualisiert sich von selbst') : tapLine('Aufs Handy übernehmen', 'Zum Anschauen ohne Gerät', handOver), tapLine('Backup sichern', 'Alle Tage, Ziele und Trainings', backup), tapLine('Backup zurückspielen', 'Ersetzt alles auf dem Gerät', () => file.click()), tapLine('Habits als CSV', 'Für Excel oder Numbers', exportHabits)), file,
     el('h2', {}, 'Gerät'), group(line('Akku', '', el('span', { class: 'num dim', style: 'padding-right:8px' }, i.battery < 0 ? 'unbekannt' : i.battery + '%')), line('Speicher', '', el('span', { class: i.storage ? 'dim' : 'bad', style: 'padding-right:8px' }, i.storage ? 'in Ordnung' : 'Fehler'))),
     el('button', { class: 'wide', style: 'margin-top:28px;background:var(--panel)', onclick: async () => { try { await queue; await api('change', 'op=close'); finished(); } catch (e) { fail(e); } } }, 'Web-App beenden')];
 }
-const finished = () => { $('nav').hidden = true; app.replaceChildren(el('h1', {}, 'Web-App beendet'), el('p', {}, 'Alles ist auf dem Gerät gespeichert. Du kannst diese Seite schliessen.')); };
+const finished = () => { $('nav').hidden = true; app.replaceChildren(el('h1', {}, 'Web-App beendet'), el('p', {}, host ? 'Alles ist auf dem Gerät gespeichert, die Kopie auf diesem Handy ist aktuell.' : 'Alles ist auf dem Gerät gespeichert. Du kannst diese Seite schliessen.'), host && el('button', { class: 'go wide', style: 'margin-top:20px', onclick: leave }, 'Kopie anschauen') || ''); };
 
 // Backup: «HABITBK2», Länge und Bytes der Kennzahlen (JSON von «info»), Länge und Bytes der Habits, Länge und Bytes des Programms, dann alle Protokollblöcke
 const MAGIC = new TextEncoder().encode('HABITBK2');
@@ -614,9 +630,9 @@ async function restore(f) {
 // ------------------------------------------------------------------------------ Kopie auf dem Handy
 let installer = null;
 const stamp = at => { const t = new Date(at), two = n => String(n).padStart(2, '0'); return `${t.getDate()}.${t.getMonth() + 1}.${t.getFullYear()}, ${two(t.getHours())}:${two(t.getMinutes())}`; };
-const STEPS = ['Am Gerät: Übersicht, Seite «Web-App», OK.', 'Den QR-Code mit dem Handy scannen, beide im selben WLAN.', 'Auf der Seite unter «Mehr» auf «Aufs Handy übernehmen» tippen.'];
+const STEPS = ['Am Gerät: Übersicht, Seite «Web-App», OK.', 'Den QR-Code mit dem Handy scannen, beide im selben WLAN.', 'Beim ersten Mal den Zugriff auf das lokale Netzwerk erlauben.'];
 const steps = () => el('ol', { style: 'margin:12px 0;padding-left:22px;line-height:1.5' }, STEPS.map(t => el('li', { style: 'margin:8px 0' }, t)));
-const howTo = () => open('Abgleichen', [steps(), el('p', {}, 'Die Kopie wird dabei ersetzt. Das Handy braucht kurz Internet.')], []);
+const howTo = () => open('Abgleichen', [steps(), el('p', {}, 'Die Kopie aktualisiert sich dann bei jeder Verbindung von selbst, auch nach jeder Änderung.')], []);
 function pickFile() {
   const input = el('input', { type: 'file', id: 'copy-file', hidden: true, onchange: async () => {
     const f = input.files[0]; input.remove();
@@ -635,9 +651,16 @@ async function openCopy() {
   app.replaceChildren(el('h1', {}, 'Noch keine Daten'), el('p', { style: 'margin:8px 0 20px' }, 'Hier siehst du deine Habits und Trainings auch ohne Gerät und ohne Internet. Hol sie einmal vom Gerät:'), group(el('div', { style: 'padding:4px 16px' }, steps())),
     el('div', { class: 'acts' }, el('button', { class: 'quiet', onclick: pickFile }, 'Backup-Datei öffnen'), installer ? el('button', { class: 'go', onclick: async () => { const p = installer; installer = null; await p.prompt(); openCopy(); } }, 'App installieren') : ''));
 }
-if (COPY) {
-  addEventListener('beforeinstallprompt', e => { e.preventDefault(); installer = e; if (!copy) openCopy(); else if (S.tab === 'more') draw(); });
-  document.addEventListener('visibilitychange', async () => { if (document.hidden) return; const c = await COPY.load(); if (c?.at !== copy?.at) start(); });
+if (STORE) {
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); installer = e; if (!COPY) return; if (!copy) openCopy(); else if (S.tab === 'more') draw(); });
+  document.addEventListener('visibilitychange', async () => {
+    if (document.hidden) return;
+    if (!COPY) {                                             // Gerät inzwischen zu: weiter mit der Kopie
+      if (!copy || waiting || dlg.open) return;
+      try { if ((await request('info', undefined, AbortSignal.timeout(5000))).status === 200) return; } catch {}
+      return leave();
+    }
+    const c = await COPY.load(); if (c?.at !== copy?.at) start(); });
 }
 
 // ------------------------------------------------------------------------------ Rahmen
@@ -646,7 +669,7 @@ function draw() {
   const at = scrollY, chips = app.querySelector('.chips')?.scrollLeft || 0, focus = document.activeElement?.id;
   $('nav').hidden = false;
   $('nav').firstElementChild.replaceChildren(...Object.entries(TABS).map(([k, [n]]) => el('button', { id: 'tab-' + k, 'aria-current': k === S.tab && 'page', onclick: () => { S.tab = k; S.sort = ''; S.all = false; draw(); scrollTo(0, 0); } }, icon(k), n)));
-  app.replaceChildren(...[COPY && el('p', { id: 'copy', style: 'margin:0 0 12px;font-size:14px' }, `Kopie vom ${stamp(copy.at)}`), ...TABS[S.tab][1]()].filter(Boolean));
+  app.replaceChildren(...[STORE && el('p', { id: 'copy', style: 'margin:0 0 12px;font-size:14px' }, COPY ? `Kopie vom ${stamp(copy.at)}` : 'Mit dem Gerät verbunden'), ...TABS[S.tab][1]()].filter(Boolean));
   if (chips) app.querySelector('.chips')?.scrollTo(chips, 0);
   if (focus && !dlg.open && focus !== 'weight') $(focus)?.focus({ preventScroll: true });
   scrollTo(0, at);
@@ -665,21 +688,27 @@ function askCode(wrong) {
   $('nav').hidden = true; if (dlg.open) dlg.close();
   const input = el('input', { maxlength: 6, autocapitalize: 'none', autocomplete: 'off', autocorrect: 'off', spellcheck: 'false' });
   app.replaceChildren(el('h1', {}, 'Code vom Gerät'), el('p', {}, wrong ? 'Der Code stimmt nicht mehr. Er ist jedes Mal neu.' : 'Er steht unter dem QR-Code.'),
-    el('form', { onsubmit: e => { e.preventDefault(); code = input.value.trim().toLowerCase(); try { sessionStorage.setItem('code', code); } catch {} start(); } }, ...field('code', 'Sechs Zeichen', input), el('button', { class: 'go wide', style: 'margin-top:14px' }, 'Öffnen')));
+    el('form', { onsubmit: e => { e.preventDefault(); code = input.value.trim().toLowerCase(); remember(); start(); } }, ...field('code', 'Sechs Zeichen', input), el('button', { class: 'go wide', style: 'margin-top:14px' }, 'Öffnen')), host && el('button', { class: 'wide', style: 'margin-top:10px', onclick: leave }, 'Kopie anschauen') || '');
 }
+const stuck = (title, text) => app.replaceChildren(el('div', { role: 'status' }, el('h1', {}, title), el('p', { style: 'margin:8px 0 24px' }, text)), el('button', { class: 'go wide', onclick: () => location.reload() }, 'Nochmals versuchen'),
+  el('button', { class: 'wide', style: 'margin-top:10px', onclick: () => { location.href = `http://${host}/#${code}`; } }, 'Seite des Geräts öffnen'), el('button', { class: 'wide', style: 'margin-top:10px', onclick: leave }, 'Kopie anschauen'));
 async function loadAll() {
   await loadInfo(); await loadHabits(); await loadTrain(); await loadLog(0);
   S.day = S.day || S.info.today; S.view = S.view || S.info.today;
+  await keep();
   draw();
 }
 async function start() {
   if (COPY) return openCopy();
   if (!code && !window.habitDevice) return askCode(false);
   app.replaceChildren(el('p', {}, 'Lade Daten vom Gerät ...'));
+  // Auf ein Gerät in einem anderen Netz wartet der Browser sehr lange: darum früh Auswege zeigen
+  const late = host && setTimeout(() => stuck('Verbinde ...', 'Fragt das Handy nach dem lokalen Netzwerk, dann erlaube es. Es muss im selben WLAN sein wie das Gerät.'), 3000);
   try { await loadAll(); } catch (e) {
     if (e instanceof Refused) return askCode(true);
+    if (host) return stuck('Keine Verbindung', 'Ist das Handy im selben WLAN und die Web-App am Gerät noch offen? Der Browser braucht die Erlaubnis für das lokale Netzwerk.');
     app.replaceChildren(el('h1', {}, 'Keine Verbindung'), el('p', {}, e.message), el('button', { class: 'go wide', onclick: start }, 'Nochmals versuchen'));
-  }
+  } finally { clearTimeout(late); }
 }
 start();
 }
