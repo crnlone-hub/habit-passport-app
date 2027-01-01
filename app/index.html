@@ -16,8 +16,9 @@
 /* --c und --t: Farbe einer Fläche und der Schrift darauf, gesetzt von paint() */
 :root{color-scheme:light;--bg:#fbf8f1;--ink:#14151f;--dim:#63646f;--panel:#efeadf;--cell:#e6e1d5;--line:#d5d1c6;--bad:#c9301e;--go:#00c78a}
 :root[data-dark]{color-scheme:dark;--bg:#10111c;--ink:#fbf8f1;--dim:#9c9db3;--panel:#1d1e2e;--cell:#25263a;--line:#34354a;--bad:#ff8a7a}
-:root[data-mono]{--bg:#fff;--ink:#111;--dim:#5e5e5e;--panel:#efefef;--cell:#e4e4e4;--line:#d4d4d4;--bad:#111}
-:root[data-mono][data-dark]{--bg:#000;--ink:#fff;--dim:#a0a0a0;--panel:#1c1c1c;--cell:#262626;--line:#383838;--bad:#fff}
+:root[data-mono]{--bg:#fff;--ink:#111;--dim:#5e5e5e;--panel:#efefef;--cell:#e4e4e4;--line:#d4d4d4;--bad:#e0201b}
+:root[data-mono][data-dark]{--bg:#000;--ink:#fff;--dim:#a0a0a0;--panel:#1c1c1c;--cell:#262626;--line:#383838;--bad:#f5362c}
+:root[data-mono] .streak>b{color:var(--bad)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 html:has(dialog[open]){overflow:hidden}
@@ -426,7 +427,7 @@ function chart(points, unit) {                               // eine Reihe: Tag 
     if (b > a) kids.push(el('svg:text', { x: w - R, y: h - 6, 'text-anchor': 'end' }, dmy(b, true).slice(3)));
     kids.push(el('svg:path', { d: points.map((p, i) => `${i ? 'L' : 'M'}${x(p[0]).toFixed(1)} ${y(p[1]).toFixed(1)}`).join(''), fill: 'none', stroke: 'var(--ink)', 'stroke-width': 3.5, 'stroke-linejoin': 'round' }));
     if (points.length <= 15) for (const p of points) kids.push(el('svg:circle', { cx: x(p[0]), cy: y(p[1]), r: 5, fill: 'var(--ink)', stroke: 'var(--bg)', 'stroke-width': 2 }));
-    const line = el('svg:line', { y1: T, y2: h - B, stroke: 'var(--dim)' }), dot = el('svg:circle', { r: 8, fill: 'var(--bg)', stroke: 'var(--ink)', 'stroke-width': 3.5 });
+    const line = el('svg:line', { y1: T, y2: h - B, stroke: 'var(--dim)' }), dot = el('svg:circle', { r: 8, fill: mono() ? 'var(--bad)' : 'var(--bg)', stroke: 'var(--ink)', 'stroke-width': 3.5 });
     const at = p => { for (const k of ['x1', 'x2']) line.setAttribute(k, x(p[0])); dot.setAttribute('cx', x(p[0])); dot.setAttribute('cy', y(p[1])); show(p); };
     at(points.at(-1));
     svg.replaceChildren(...kids, line, dot);
@@ -775,7 +776,7 @@ function dress() {
   const root = document.documentElement, i = S.info;
   root.toggleAttribute('data-dark', !!i.dark);
   root.toggleAttribute('data-mono', mono());
-  root.style.setProperty('--go', mono() ? 'var(--ink)' : look().hue[PALETTE.indexOf(look()) === 1 ? 3 : 2]);
+  root.style.setProperty('--go', mono() ? 'var(--bad)' : look().hue[PALETTE.indexOf(look()) === 1 ? 3 : 2]);
   document.querySelector('meta[name=theme-color]')?.setAttribute('content', mono() ? (i.dark ? '#000000' : '#ffffff') : i.dark ? '#10111c' : '#fbf8f1');
 }
 const plain = (...kids) => { app.className = 'plain'; app.replaceChildren(...kids); };       // Seiten ohne Streifen
