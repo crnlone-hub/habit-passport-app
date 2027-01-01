@@ -14,7 +14,7 @@
 /* --on, --ont: der aktive Punkt ist umgekehrt, schwarz auf hell und weiss auf dunkel */
 :root{--on:var(--ink);--ont:var(--bg)}
 /* --c und --t: Farbe einer Fläche und der Schrift darauf, gesetzt von paint() */
-:root{color-scheme:light;--bg:#fbf8f1;--ink:#14151f;--dim:#63646f;--panel:#efeadf;--cell:#e6e1d5;--line:#d5d1c6;--bad:#c9301e;--go:#00c78a}
+:root{color-scheme:light;--bg:#fbf8f1;--ink:#14151f;--dim:#63646f;--panel:#efeadf;--cell:#e6e1d5;--line:#d5d1c6;--bad:#c9301e;--go:#3460ee}
 :root[data-dark]{color-scheme:dark;--bg:#10111c;--ink:#fbf8f1;--dim:#9c9db3;--panel:#1d1e2e;--cell:#25263a;--line:#34354a;--bad:#ff8a7a}
 :root[data-mono]{--bg:#fff;--ink:#111;--dim:#5e5e5e;--panel:#efefef;--cell:#e4e4e4;--line:#d4d4d4;--bad:#e0201b}
 :root[data-mono][data-dark]{--bg:#000;--ink:#fff;--dim:#a0a0a0;--panel:#1c1c1c;--cell:#262626;--line:#383838;--bad:#f5362c}
@@ -59,7 +59,7 @@ button.line:active{background:var(--panel)}button.line:focus-visible{outline-off
 .stripe input{background:color-mix(in srgb,var(--t) 12%,transparent);font-weight:800}
 .short{width:108px;text-align:right;flex:none}.unit{width:34px;flex:none}
 .switch{flex:none;width:60px;min-height:34px;height:34px;border-radius:17px;padding:4px;background:var(--cell)}.switch::before{content:"";display:block;width:26px;height:26px;border-radius:50%;background:var(--dim);transition:transform .15s}
-.switch[aria-checked=true]{background:var(--ink)}.switch[aria-checked=true]::before{transform:translateX(26px);background:var(--bg)}
+.switch[aria-checked=true]{background:var(--go)}.switch[aria-checked=true]::before{transform:translateX(26px);background:var(--bg)}
 /* Kopf */
 .top>.row,.top .row button{flex:none}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 var(--side) 16px}
 .streak{display:flex;align-items:flex-end;gap:12px;margin:0 var(--side) 18px}.streak>b{font-size:88px;line-height:.78;letter-spacing:-.03em}
@@ -86,6 +86,7 @@ button.line:active{background:var(--panel)}button.line:focus-visible{outline-off
 .sorter .grow{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* Verlauf */
 .pick{position:relative;margin-bottom:16px;border-block:1px solid var(--line)}.pick select{background:none;border-radius:0;min-height:72px;padding:0 60px 0 var(--side);font-weight:800;font-size:22px}.pick option{background:var(--bg);color:var(--ink);font-size:17px}.pick svg{position:absolute;right:20px;top:24px;pointer-events:none}
+.group>.line>svg.i:first-child{color:var(--go)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:24px var(--side) 8px}.stats div{color:var(--dim);font-size:15px}.stats b{display:block;color:var(--ink);font-size:28px;line-height:1.1;letter-spacing:-.02em}
 .stats small{font-size:14px;font-weight:600;margin-left:2px}
 svg.chart{display:block;width:calc(100% - 16px);margin:0 8px;height:220px;touch-action:pan-y}svg.chart text{fill:var(--dim);font-size:14px}#tip{margin:10px var(--side) 0;color:var(--ink);font-weight:700}
@@ -143,9 +144,9 @@ const SIGN = ['M30 5C18 7 9 16 9 27C9 37 17 44 27 44C34 44 40 41 43 35C31 37 22 
   'M24 6.4a17.6 17.6 0 1 1 0 35.2a17.6 17.6 0 1 1 0-35.2M11.6 11.6L36.4 36.4'];
 const sign = h => el('svg:svg', { class: 'h', viewBox: '0 0 48 48', 'aria-hidden': 'true' }, el('svg:path', h === 7 ? { d: SIGN[h], fill: 'none', stroke: 'currentColor', 'stroke-width': 5.6 } : { d: SIGN[h], 'fill-rule': 'evenodd' }));
 const PALETTE = [
-  { n: 'Mono', hue: ['#dedede', '#bdbdbd', '#a5a5a5', '#8c8c8c', '#6b6b6b', '#4a4a4a', '#313131', '#191919'] },
-  { n: 'Abendrot', hue: ['#ffe873', '#ffbe1f', '#ff8a1f', '#ff4f38', '#d91e5b', '#a3148a', '#7a2bc4', '#4a35c9'] },
-  { n: 'Ozean', hue: ['#e9fa7a', '#a2e635', '#3ccb6c', '#00a58f', '#18c5e8', '#1689e6', '#3460ee', '#4038c8'] }];
+  { n: 'Mono', accent: ['#e0201b', '#f5362c'], hue: ['#dedede', '#bdbdbd', '#a5a5a5', '#8c8c8c', '#6b6b6b', '#4a4a4a', '#313131', '#191919'] },
+  { n: 'Abendrot', accent: ['#d91e5b', '#ff8a1f'], hue: ['#ffe873', '#ffbe1f', '#ff8a1f', '#ff4f38', '#d91e5b', '#a3148a', '#7a2bc4', '#4a35c9'] },
+  { n: 'Ozean', accent: ['#3460ee', '#18c5e8'], hue: ['#e9fa7a', '#a2e635', '#3ccb6c', '#00a58f', '#18c5e8', '#1689e6', '#3460ee', '#4038c8'] }];
 const order = () => S.info.order || [0, 1, 2, 3, 4, 5, 6, 7], look = () => PALETTE[S.info.palette] || PALETTE[2];
 const hue = h => look().hue[order().indexOf(h)], mono = () => look() === PALETTE[0];      // die Farbe gehört zum Platz
 const inkOn = c => { const [r, g, b] = [1, 3, 5].map(i => (parseInt(c.slice(i, i + 2), 16) / 255) ** 2); return .2126 * r + .7152 * g + .0722 * b > .25 ? '#14151f' : '#fbf8f1'; };
@@ -425,9 +426,9 @@ function chart(points, unit) {                               // eine Reihe: Tag 
     for (let v = lo; v <= hi + step / 9; v += step) kids.push(el('svg:line', { x1: L, x2: w - R, y1: y(v), y2: y(v), stroke: 'var(--line)' }), el('svg:text', { x: L - 8, y: y(v) + 4, 'text-anchor': 'end' }, String(+v.toFixed(2))));
     kids.push(el('svg:text', { x: L, y: h - 6 }, dmy(a, true).slice(3)));
     if (b > a) kids.push(el('svg:text', { x: w - R, y: h - 6, 'text-anchor': 'end' }, dmy(b, true).slice(3)));
-    kids.push(el('svg:path', { d: points.map((p, i) => `${i ? 'L' : 'M'}${x(p[0]).toFixed(1)} ${y(p[1]).toFixed(1)}`).join(''), fill: 'none', stroke: 'var(--ink)', 'stroke-width': 3.5, 'stroke-linejoin': 'round' }));
-    if (points.length <= 15) for (const p of points) kids.push(el('svg:circle', { cx: x(p[0]), cy: y(p[1]), r: 5, fill: 'var(--ink)', stroke: 'var(--bg)', 'stroke-width': 2 }));
-    const line = el('svg:line', { y1: T, y2: h - B, stroke: 'var(--dim)' }), dot = el('svg:circle', { r: 8, fill: mono() ? 'var(--bad)' : 'var(--bg)', stroke: 'var(--ink)', 'stroke-width': 3.5 });
+    kids.push(el('svg:path', { d: points.map((p, i) => `${i ? 'L' : 'M'}${x(p[0]).toFixed(1)} ${y(p[1]).toFixed(1)}`).join(''), fill: 'none', stroke: 'var(--go)', 'stroke-width': 3.5, 'stroke-linejoin': 'round' }));
+    if (points.length <= 15) for (const p of points) kids.push(el('svg:circle', { cx: x(p[0]), cy: y(p[1]), r: 5, fill: 'var(--go)', stroke: 'var(--bg)', 'stroke-width': 2 }));
+    const line = el('svg:line', { y1: T, y2: h - B, stroke: 'var(--dim)' }), dot = el('svg:circle', { r: 8, fill: 'var(--go)', stroke: 'var(--bg)', 'stroke-width': 3.5 });
     const at = p => { for (const k of ['x1', 'x2']) line.setAttribute(k, x(p[0])); dot.setAttribute('cx', x(p[0])); dot.setAttribute('cy', y(p[1])); show(p); };
     at(points.at(-1));
     svg.replaceChildren(...kids, line, dot);
@@ -776,7 +777,7 @@ function dress() {
   const root = document.documentElement, i = S.info;
   root.toggleAttribute('data-dark', !!i.dark);
   root.toggleAttribute('data-mono', mono());
-  root.style.setProperty('--go', mono() ? 'var(--bad)' : look().hue[PALETTE.indexOf(look()) === 1 ? 3 : 2]);
+  root.style.setProperty('--go', look().accent[+!!i.dark]);
   document.querySelector('meta[name=theme-color]')?.setAttribute('content', mono() ? (i.dark ? '#000000' : '#ffffff') : i.dark ? '#10111c' : '#fbf8f1');
 }
 const plain = (...kids) => { app.className = 'plain'; app.replaceChildren(...kids); };       // Seiten ohne Streifen
